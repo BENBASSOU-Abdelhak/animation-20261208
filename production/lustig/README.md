@@ -4,7 +4,7 @@ Histoire vraie de l'escroc Victor Lustig, Paris, mai 1925. Le style général (f
 éclairage de nuit, mouvements qui « snappent ») reprend celui de la vidéo analysée dans `../../analyse/`.
 Les personnages, le décor et l'histoire sont originaux.
 
-**Résultat : `rendu/echantillon_lustig_20s.mp4`**
+**Résultat : `out/sample.mp4`** (à la racine du dépôt)
 - image : 1920 × 1080, 30 images/s, 630 images (H.264) ;
 - son : 48 kHz stéréo (AAC 256 kb/s), −14,5 LUFS intégrés, crête vraie −1,1 dBTP.
 
@@ -25,7 +25,7 @@ python3 src/voix_off.py CHEMIN/fr_FR-tom-medium.onnx
 python3 src/verifier_voix.py
 python3 src/rendre.py
 python3 src/audio.py
-ffmpeg -y -i rendu/image_seule.mp4 -i audio/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest rendu/echantillon_lustig_20s.mp4
+ffmpeg -y -i rendu/image_seule.mp4 -i audio/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest ../../out/sample.mp4
 python3 src/verifier_mix.py
 ```
 
