@@ -1,0 +1,487 @@
+# Transcription automatique de la bande son originale (anglais), Whisper small.en.
+# Document source brut, non corrigé : la version française relue se trouve dans 07-voix-off-et-dialogues-fr.md
+
+[00:00.00] In Singapore, the boss of the most valuable company on Earth is having dinner with a Chinese
+[00:05.42] spy.
+[00:06.40] He's Jensen Huang, who runs NVIDIA.
+[00:08.78] She's Alice Huang, no relation.
+[00:10.68] And she runs one of his biggest customers.
+[00:13.34] But here's the strange part.
+[00:15.04] Somewhere nearby, American agents are taking pictures.
+[00:18.40] They know exactly who she is.
+[00:20.62] Jensen has no idea.
+[00:22.14] To our customers!
+[00:24.20] To friends!
+[00:25.40] Under that table, her company is buying billions of dollars of his chips.
+[00:29.44] The kind China isn't allowed to have.
+[00:32.26] This is the story of how China got a spy into that seat.
+[00:35.94] And who was watching?
+[00:37.32] It starts with a phone call from Washington.
+[00:44.08] But to see why that call mattered, you need to know who picked it up.
+[00:47.74] Because the man in the leather jacket didn't start at the top.
+[00:50.66] He started in a bathroom in Kentucky.
+[00:53.30] Jensen's story begins in Taiwan.
+[00:55.66] At 9, he and his older brother were put on a plane to relatives in America.
+[00:59.88] To pay for a good school, his parents sold almost everything they owned.
+[01:04.26] Oneida Baptist Institute.
+[01:06.34] A boarding school in Kentucky.
+[01:08.42] Very strict.
+[01:09.66] Strict is good.
+[01:11.06] It wasn't a fancy boarding school.
+[01:13.02] It was a reform school for troubled kids, and the relatives had signed them up by mistake.
+[01:17.82] His brother was sent to work the school's tobacco fields.
+[01:21.02] Jensen got the bathrooms.
+[01:22.62] A hundred teenage boys worth.
+[01:24.58] Every single day.
+[01:25.90] I just wish they would be a bit more careful.
+[01:28.18] His roommate was 17, covered in tattoos and knife scars, and taped up from his latest
+[01:33.58] fight.
+[01:34.18] He was the toughest kid in the school.
+[01:36.12] And he couldn't read.
+[01:37.64] What's this say?
+[01:38.52] I can teach you.
+[01:39.78] Then I teach you the bench press.
+[01:41.98] Deal.
+[01:42.68] Decades later, Jensen gave that school $2 million for a new building.
+[01:47.30] It's called Huang Hall.
+[01:48.84] The boy who cleaned its bathrooms put his name on the front door.
+[01:52.36] At 15, he took the graveyard shift at Denny's.
+[01:55.42] Dishes first.
+[01:56.86] And then?
+[01:57.36] Then busboy.
+[01:58.68] Then, if you're lucky, waiter.
+[02:01.66] And then?
+[02:02.90] Then, more dishes.
+[02:04.82] And in 1993, he went back to Denny's.
+[02:07.76] Not to work.
+[02:08.62] To start a company.
+[02:09.82] In a corner booth in East San Jose, Jensen and two engineer friends, Chris Malachowski
+[02:15.08] and Curtis Preme, sketched a chip for 3D graphics.
+[02:18.70] He liked the place because it was quieter than home.
+[02:21.24] And the coffee was cheap.
+[02:22.60] Anything else, boys?
+[02:23.74] A graphics chip.
+[02:24.70] We have pancakes.
+[02:26.92] Then, three more coffees.
+[02:28.40] Each founder put in $200, $600, about the price of a used couch, to take on the biggest
+[02:35.58] chip companies in the world.
+[02:37.48] It nearly died.
+[02:38.96] When its make-or-break chip finally shipped in 1997, NVIDIA had about one month of payroll
+[02:44.92] left.
+[02:45.58] The company's unofficial motto became...
+[02:47.96] Our company is 30 days from going out of business.
+[02:51.06] So how long have we got?
+[02:52.80] 30 days!
+[02:53.48] And if the new chip doesn't sell?
+[02:57.60] It sold.
+[02:58.38] About a million of them in four months.
+[03:00.80] And here's the trick that later made it a giant.
+[03:03.58] A normal computer chip is one brilliant chef cooking a whole wedding dinner, one plate
+[03:08.34] at a time.
+[03:09.18] NVIDIA's chip is 10,000 line cooks, each flipping one pancake at the very same moment.
+[03:15.48] For video games, that meant explosions.
+[03:18.60] Then researchers noticed that artificial intelligence needs exactly that.
+[03:22.86] Millions of tiny sums, all at once.
+[03:26.20] ChatGPT was trained on a supercomputer built from tens of thousands of NVIDIA chips.
+[03:31.74] And suddenly, every AI company on Earth was standing in the same line.
+[03:36.04] One of everything, please.
+[03:37.36] Take a number!
+[03:38.18] 40,000?
+[03:39.32] Haha, that's your place in line!
+[03:42.62] By 2025, about 86 of every $100 spent on AI chips went to NVIDIA.
+[03:48.92] In 2023, Denny's put a plaque on the booth.
+[03:51.84] It calls it the booth that launched a $1 trillion company.
+[03:56.08] At the party, the boss of that company put on an apron, balanced 10 plates up his arm,
+[04:00.96] and served the tables.
+[04:02.48] Still remember how?
+[04:03.70] Dishes first.
+[04:04.62] Two years later, NVIDIA became the first company ever worth $5 trillion.
+[04:10.02] Every dollar the three of them put into that booth had become about $8 billion.
+[04:14.50] The kid who scrubbed the toilets in Kentucky now holds the key to artificial intelligence.
+[04:19.36] And when he talks about who should be allowed to buy his chips, Washington listens.
+[04:24.12] Every AI lab on Earth needs this man.
+[04:27.24] Then, so do we.
+[04:28.80] That made him the one man China needed most.
+[04:34.40] October 2022, Washington calls NVIDIA.
+[04:37.52] Your best AI chips can't be sold to China anymore.
+[04:40.84] And the slower ones we made just for China?
+[04:43.36] Those two.
+[04:44.46] China.
+[04:45.64] 17 billion dollars a year.
+[04:47.84] 13% of everything we sell.
+[04:49.96] Was, how many chips do we need?
+[04:52.40] For a real AI?
+[04:54.08] Tens of thousands.
+[04:55.36] And one costs?
+[04:56.86] About $30,000.
+[04:58.64] A new car per chip.
+[05:00.62] And how many can we buy?
+[05:02.34] Zero.
+[05:02.94] By Jensen's own account, NVIDIA's share of China's market went from 95% to zero.
+[05:08.90] And he told Washington so.
+[05:10.52] Every chance he got.
+[05:11.84] They're nanoseconds behind us.
+[05:13.72] We've got to go compete.
+[05:15.22] So China couldn't buy the chips.
+[05:16.98] But it could get close to the man who makes them.
+[05:20.12] And who argues with Washington about who gets to buy them.
+[05:23.52] That's a job for China's Ministry of State Security, the MSS.
+[05:27.74] Picture the FBI and the CIA in one building.
+[05:31.20] It doesn't crack the safe.
+[05:32.70] It befriends the man with the key.
+[05:34.76] Nobody outside Beijing has said when Alice Huang was recruited.
+[05:38.56] But an American memo later wrote down her job.
+[05:41.66] This man makes the chips.
+[05:43.40] And Washington listens to him.
+[05:45.04] So what do I steal?
+[05:48.26] You learn what he knows.
+[05:49.94] You help him see things our way.
+[05:51.80] Why would he even talk to me?
+[05:53.64] Because you'll be his customer.
+[05:55.50] And then?
+[05:56.24] We make friends.
+[05:57.60] The key belonged to one man.
+[05:59.76] And that man likes everybody.
+[06:04.01] In 2023, a Chinese gaming and cloud company called Sevenroad split off its business outside
+[06:10.13] China, moved it to Singapore, and renamed it MegaSpeed.
+[06:13.85] The managing director was Alice Huang.
+[06:15.87] We make phone games.
+[06:17.85] Now we make supercomputers.
+[06:20.09] Since when?
+[06:21.09] Since Singapore.
+[06:22.81] Address?
+[06:25.09] America trusts Singapore.
+[06:26.73] Business?
+[06:27.85] Cloud computing.
+[06:28.83] A cloud company needs mountains of chips.
+[06:31.51] And nobody asks why.
+[06:33.05] And the chips go where?
+[06:34.95] Data centers in Malaysia and Indonesia.
+[06:37.85] Not one chip goes to China.
+[06:39.77] Then how does China use them?
+[06:42.33] It rents them.
+[06:43.45] Imagine a country that isn't allowed to buy cars.
+[06:46.95] So you buy the cars, park them just over the border, and rent out the keys by the hour.
+[06:52.17] Chinese companies, Alibaba among them, rented time on the chips the same way.
+[06:56.89] And the chips never entered China.
+[06:58.95] Can we buy your chips?
+[07:00.51] No.
+[07:01.51] But you can rent them.
+[07:03.05] By the hour?
+[07:03.73] By the warehouse.
+[07:05.05] At the end of 2023, everything MegaSpeed owned came to about $33 million.
+[07:10.88] A nice little company.
+[07:12.33] And not one the boss of Nvidia had any reason to meet.
+[07:15.71] So she went and found him.
+[07:19.86] Jensen Huang isn't hard to meet.
+[07:21.72] The former Denny's dishwasher now runs a company worth about $4.5 trillion.
+[07:27.38] And he still treats every customer like a regular.
+[07:30.22] As his spokesman later put it,
+[07:31.78] Meetings with customers are part of a CEO's job.
+[07:34.78] Jensen talks with thousands of customer executives every year.
+[07:37.96] She was about to become one of those thousands.
+[07:40.40] June 2024 in Taipei.
+[07:43.44] The big chip show, Computex, has just ended.
+[07:46.36] And Jensen goes for whiskey with people from the AI world.
+[07:49.54] Someone takes photos.
+[07:50.78] In them, right beside him, is Alice Huang.
+[07:53.60] Who haven't I met?
+[07:54.92] Alice!
+[07:55.76] MegaSpeed!
+[07:56.64] Singapore!
+[07:57.58] Singapore!
+[07:58.56] What are you building?
+[07:59.60] A cloud company.
+[08:01.08] Something big.
+[08:02.50] Then welcome to the table!
+[08:04.40] Nobody looks at those photos twice.
+[08:06.62] Later, someone will.
+[08:07.82] That same month, at MegaSpeed's Malaysian arm, the paperwork starts.
+[08:12.56] What do we put up as collateral?
+[08:14.98] Everything.
+[08:16.10] The whole Malaysian business?
+[08:18.34] The whole business.
+[08:19.70] Every last desk.
+[08:21.26] And the lender is?
+[08:22.80] Owned by Alibaba.
+[08:24.30] And the buying began.
+[08:25.74] A Singapore company wants servers!
+[08:27.60] How many?
+[08:28.34] Yes.
+[08:29.10] Shipment 100.
+[08:30.20] Shipment 150.
+[08:31.84] Shipment 200.
+[08:32.94] What's in them?
+[08:33.96] Vidya's Best!
+[08:35.26] Nearly $2 billion dollars worth.
+[08:37.10] At $30,000 a chip?
+[08:39.32] That's about 60,000 chips!
+[08:41.46] A parking lot of 60,000 new cars.
+[08:44.38] In one year.
+[08:45.56] End of 2023, we had $33 million.
+[08:49.10] Yes.
+[08:49.94] End of 2024, we have $3 billion.
+[08:53.20] Yes.
+[08:53.98] $2.9 billion of it is deposits.
+[08:56.76] From who?
+[08:57.70] Refundable.
+[08:58.58] From?
+[08:59.22] Refundable.
+[09:00.06] About 90 times bigger in one year.
+[09:02.80] If a lemonade stand went from $33 to $3,000 in a year, its parents would have questions.
+[09:09.72] Then, late in 2024, an official from America's Commerce Department walks into one of the Malaysian
+[09:15.60] data centers.
+[09:16.70] It's supposed to be full of humming AI servers.
+[09:19.86] Where's the data center?
+[09:21.32] You're standing in it!
+[09:22.82] These are boxes.
+[09:24.72] Very advanced boxes.
+[09:26.96] I'm opening an investigation.
+[09:28.87] The inspector wrote it all down.
+[09:31.40] And nothing happened.
+[09:32.68] Because on paper, nothing looked wrong.
+[09:35.22] Every sale went to Singapore or Malaysia, not China.
+[09:38.56] When Nvidia sent people to check her sites, every chip was exactly where it should be.
+[09:43.54] Jensen later said they had counted every one.
+[09:46.22] That was the whole trick.
+[09:47.42] The chips stayed put, and China rented them over the internet.
+[09:51.00] What almost nobody knew was that American spies were already listening to her.
+[09:55.78] When American spy agencies listen to a foreign target, and that target talks to an American,
+[10:01.32] the reports hide the American's name.
+[10:03.54] They just say, an American citizen.
+[10:05.76] She's talking to an American citizen.
+[10:07.90] Then request the name.
+[10:09.62] It's Jensen Huang.
+[10:11.20] Does he know who she is?
+[10:12.72] Our read?
+[10:13.60] No.
+[10:14.04] How far back does it go?
+[10:16.34] June, 2024.
+[10:17.72] A whiskey bar in Taipei.
+[10:19.60] Then we watch.
+[10:22.90] So where did all those servers come from?
+[10:25.06] Mostly from Ivaris, the American arm of Inzburr, a Chinese server giant partly owned by the
+[10:31.00] Chinese state and on America's blacklist.
+[10:33.98] Inzburr, you're on the list.
+[10:35.96] I'm Avris, the American son.
+[10:38.22] Ivaris, not on here.
+[10:40.34] Thanks.
+[10:41.32] December, 2024 to January, 2026.
+[10:44.68] $4.6 billion of equipment in.
+[10:47.66] And from Avris?
+[10:49.50] $4 billion.
+[10:51.02] Malaysia was the older cousin who buys beer for kids who are too young.
+[10:54.76] Except this cousin never hands the beer over.
+[10:57.70] He lets you drink it at his place.
+[10:59.80] Trade Records later counted at least $4.8 billion of AI gear with Nvidia inside, all going
+[11:06.16] to her company's Malaysian sister firm.
+[11:08.40] Nearly $5 billion to one company most people had never heard of.
+[11:13.62] Real smugglers hid Nvidia chips next to live lobsters.
+[11:17.56] America's big smuggling bust in December, 2025 was worth $160 million.
+[11:24.02] About 3% of Megaspeed's haul.
+[11:26.70] Megaspeed didn't need lobsters.
+[11:28.68] It had invoices.
+[11:30.02] Cost?
+[11:30.62] Some dinners, some whiskey.
+[11:32.88] Return?
+[11:33.32] $4.8 billion of AI gear our companies can use.
+[11:37.30] And a seat next to the man who argues with Washington.
+[11:40.48] Did he ever slip you anything under the table?
+[11:43.30] Not once.
+[11:44.78] Why pass chips under the table when you can rent the whole warehouse?
+[11:48.54] We make friends.
+[11:52.04] So what was all of this really for?
+[11:54.20] The seat mattered more than the chips.
+[11:56.74] Not for blueprints.
+[11:57.86] Nvidia says customers get zero information relevant to national security.
+[12:02.60] The prize was the man.
+[12:04.26] Because Washington couldn't make up its mind about what China could buy.
+[12:08.04] Your China chip?
+[12:09.32] Blocked.
+[12:09.82] So we can't sell it?
+[12:11.62] August.
+[12:12.26] You can.
+[12:12.92] We take 15%.
+[12:14.26] So we can sell it?
+[12:15.70] December.
+[12:16.40] And the stronger one too.
+[12:17.86] We take 25%.
+[12:20.04] I'm going to need a bigger whiteboard.
+[12:22.42] Blocked.
+[12:22.68] Then 15%.
+[12:24.60] Then 25%.
+[12:26.32] Washington changes its mind every few months.
+[12:29.50] And who does Washington keep hearing from?
+[12:31.82] Him.
+[12:32.46] That first call alone cost Nvidia $4.5 billion.
+[12:36.74] In chips, it suddenly couldn't sell.
+[12:38.84] That's about $13 from every person in America.
+[12:42.14] Gone in one phone call.
+[12:43.88] And through every one of those calls, Jensen made the same argument he'd been making for years.
+[12:49.02] Out loud, on every stage he could find.
+[12:51.36] Let American chips compete everywhere.
+[12:54.52] So, you want to sell to China?
+[12:56.32] I want the whole world building on American chips.
+[12:59.62] Hold that thought.
+[13:00.70] In Taipei, in May 2025, he put it bluntly.
+[13:04.30] All in all, the export control was a failure.
+[13:07.06] A week later, to his investors.
+[13:09.02] The $50 billion China market is effectively closed to US industry.
+[13:13.66] $50 billion.
+[13:15.32] That's about $150 for every American.
+[13:18.40] Left on the table.
+[13:19.58] That autumn in London.
+[13:20.52] He warned that China was going to win the AI race.
+[13:23.92] With cheaper power and fewer rules.
+[13:26.28] That same night, he made sure nobody missed whose side he was on.
+[13:29.90] It's vital that America wins by racing ahead and winning developers worldwide.
+[13:34.60] That's Jensen in one line.
+[13:36.52] He wants America to win.
+[13:38.00] And he wants to sell the whole world the tools to build on it.
+[13:41.58] Now look at it from Beijing.
+[13:43.28] One chip is worth about $30,000.
+[13:46.14] One conversation between this man and the White House
+[13:48.94] can open a $50 billion market.
+[13:51.78] Or close it.
+[13:52.78] Which one would you rather have a seat next to?
+[13:55.40] What is he telling Washington?
+[13:57.00] Let American chips compete everywhere.
+[13:59.78] He says that on every stage in the world.
+[14:02.68] Why do we need you?
+[14:04.02] Because I hear it first.
+[14:06.02] And I see who he says it to.
+[14:07.96] That's the job the memo would later describe.
+[14:10.36] Learn what he knows and sit beside the man Washington listens to.
+[14:13.98] And Washington kept moving.
+[14:16.04] In December 2025, Washington let approved Chinese buyers have the stronger chip.
+[14:21.28] That same week, prosecutors announced that big smuggling bust.
+[14:24.96] The one megaspeed made look small.
+[14:27.06] You're under arrest for sending these to China.
+[14:29.96] Approved.
+[14:30.56] What did you just approve?
+[14:32.12] Sending these to China.
+[14:33.66] Even the approved buyers weren't always what they seemed.
+[14:36.86] New Matrix.
+[14:37.86] Beijing. Approved.
+[14:39.02] Hello? Anyone?
+[14:40.26] The New York Times found that New Matrix,
+[14:42.40] a 17-month-old firm Washington had cleared to handle those chips,
+[14:46.78] had an office that was a hollow gray shell with wires dangling from the ceiling.
+[14:51.80] On paper, it was approved.
+[14:53.54] On paper, megaspeed looked fine too.
+[14:56.18] Back in the middle of 2025, megaspeed had gone quiet.
+[15:00.06] It stopped buying and walked away from an order worth $3.2 billion.
+[15:05.36] In October 2025, Senator Tom Cotton asked commerce to investigate megaspeed.
+[15:10.98] He called the company it came from.
+[15:13.34] A Chinese government-owned cloud company.
+[15:16.04] The New York Times found the $2 billion of chips.
+[15:19.58] Nvidia said megaspeed had no China shareholders.
+[15:23.26] In February 2026, her data center landlord, a business of Bain Capital,
+[15:28.42] gave all the power it had set aside for megaspeed to someone else.
+[15:32.18] And the commerce case moved to the Justice Department.
+[15:35.10] By then, the people listening to her phone had a lot more than boxes.
+[15:41.24] They had watched her for about a year.
+[15:43.84] They photographed the dinners in Singapore.
+[15:45.98] In May 2025, there's even video of the two of them
+[15:49.40] leaving a dinner with AI suppliers in Taipei,
+[15:52.66] Alice a few feet behind him.
+[15:54.24] In the spring of 2026, America wrote it down
+[15:57.62] in a memo overseen by Secretary of State Marco Rubio.
+[16:01.38] Recruited by China's Ministry of State Security
+[16:03.92] to gather information on Jensen Huang
+[16:06.06] and to shape his lobbying for chip sales to China.
+[16:09.26] Who else sees this?
+[16:10.36] Just this table.
+[16:12.12] The memo went round that small group
+[16:13.92] before President Trump's trip to Beijing in May.
+[16:17.10] According to the New York Times,
+[16:18.48] the president had been briefed and didn't act.
+[16:21.32] Jensen had been left off the list for that plane.
+[16:23.90] Then Trump called him and Jensen flew to Alaska
+[16:26.46] to climb aboard Air Force One on the way.
+[16:31.46] On the 29th of October 2026,
+[16:34.34] the New York Times broke the story.
+[16:36.28] Alice Huang had been passing information to Beijing
+[16:38.88] and American intelligence knew it.
+[16:41.06] Invidia's stock fell about 3%.
+[16:43.60] Jensen told Bloomberg her contacts were about mega speed.
+[16:47.32] It was all completely normal and not unusual.
+[16:50.06] He said she no longer worked there.
+[16:52.04] Beijing answered too.
+[16:53.42] Nothing more than an attempt to smear China.
+[16:56.20] Three congressmen asked Jensen in
+[16:58.14] for a closed door briefing on the 18th of November.
+[17:01.26] Their letter warned of,
+[17:02.92] Significant national security concerns.
+[17:05.62] On the 6th of November, the memo itself leaked.
+[17:08.84] The spy memo's out.
+[17:10.08] I know.
+[17:10.42] How bad is it?
+[17:12.34] We're up 2.78%.
+[17:14.76] Up?
+[17:15.54] Today's news will not slow Invidia.
+[17:17.86] But here's the part that still has no answer.
+[17:20.58] Why did nobody tell Jensen?
+[17:22.54] When the government finds a spy close to an American,
+[17:25.48] there's a way to tell them.
+[17:26.68] It's called a defensive briefing.
+[17:28.76] In 2015, the FBI gave one to a congressman in California.
+[17:33.22] Your fundraiser works for Chinese intelligence.
+[17:36.12] Then she's gone.
+[17:37.40] He cut her off.
+[17:38.22] Jensen Huang never got that visit.
+[17:40.68] The people who knew unmasked his name,
+[17:42.98] photographed his dinners,
+[17:44.30] wrote the memo and briefed the president.
+[17:46.78] Nobody told the man at the table.
+[17:48.78] He had no idea.
+[17:50.42] And the memo says the friendship
+[17:51.96] became more than a friendship.
+[17:53.82] He was the target and she got closer
+[17:55.80] than anyone was ever meant to.
+[17:57.70] On the 8th of November, Jensen wrote to his staff.
+[18:00.76] I owe my family and all of you an apology.
+[18:03.70] I was unfaithful to my wife.
+[18:05.32] My actions hurt her and our children.
+[18:07.24] There is no excuse for what I did.
+[18:09.52] I am deeply sorry.
+[18:10.84] Invidia's board set up a committee of independent directors
+[18:13.80] with outside lawyers.
+[18:15.52] So far, it sees.
+[18:16.98] No reason to believe that either national security
+[18:19.44] or Invidia's secrets were compromised.
+[18:22.28] Jensen is still CEO.
+[18:24.16] And here's where his story reaches your wallet.
+[18:26.80] Invidia is now about $8 of every hundred
+[18:29.70] in an S&P 500 index fund.
+[18:32.30] If you have a retirement account,
+[18:33.78] there's a good chance you own a slice of him.
+[18:35.66] Wait, I own Invidia?
+[18:37.80] Everybody owns Invidia.
+[18:39.52] And one scary headline from China can move it hard.
+[18:43.04] In January 2025, a Chinese AI lab
+[18:46.26] called DeepSeek shocked Wall Street.
+[18:48.70] A Chinese lab built a cheap AI.
+[18:50.98] We just lost $589 billion.
+[18:54.64] How much is that?
+[18:56.10] About $1,700 for every person in America.
+[18:59.70] It was the biggest one day loss in market history.
+[19:02.96] Invidia reports its earnings on the 17th of November.
+[19:06.62] The congressmen get their briefing the next day.
+[19:09.10] And two weeks later, Jensen walks onto a stage in Washington,
+[19:12.62] the same city as the people who never told him.
+[19:15.48] And Alice Huang?
+[19:16.60] She's gone from mega speed.
+[19:18.12] Her name has been taken off its company papers.
+[19:20.90] Nobody has said where she is.
+[19:22.72] Go back to that dinner in Singapore.
+[19:24.62] The candles, the toast of friends.
+[19:26.86] The chair next to Jensen is empty now.
+[19:29.34] We make friends.
+[19:30.02] America watched her at his table for almost two years
+[19:33.72] and never told him.
+[19:35.52] So who's pulling up a chair next to the people
+[19:37.74] who build America's AI tonight?
+[19:40.30] Jensen ended his letter like this.
+[19:42.24] I love our country and our company.
+[19:44.50] I am proud and grateful to be an American.
