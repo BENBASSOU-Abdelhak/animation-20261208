@@ -1,0 +1,28 @@
+{
+  "synthese": "ElevenLabs eleven_v4 · voix « Yann - Warm & Deep Storyteller » (rlqCQzyNTVyUMPGBqC31)",
+  "parties": [
+    {
+      "prefixe": "prise",
+      "repliques": [
+        ["v1", "Paris, mai 1925.", 0.3],
+        ["v2", "À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel.", 0.3],
+        ["v3", "Pas une maquette. La vraie.", 0.3],
+        ["v3b", "Sept mille trois cents tonnes de fer.", 0.25],
+        ["v4", "Un ferrailleur, André Poisson, signe, et il paie.", 0.3],
+        ["v5", "Un seul problème : la tour n'était pas à vendre.", 0.3],
+        ["v6", "Voici comment Victor Lustig a vendu la tour Eiffel.", 0.35]
+      ]
+    },
+    {
+      "prefixe": "suite",
+      "repliques": [
+        ["v7", "Tout commence par un article de journal : la tour rouille, et son entretien coûte une fortune.", 0.6],
+        ["v8", "Lustig se fabrique un faux papier à en-tête du ministère, et convoque six ferrailleurs.", 0.27],
+        ["v9", "Poisson paie, pot-de-vin compris.", 0.27],
+        ["v9b", "Lustig file à Vienne avec la valise.", 0.18],
+        ["v10", "Trop honteux, Poisson ne porte jamais plainte.", 0.27],
+        ["v11", "Alors, un mois plus tard, Lustig revient... pour vendre la tour une seconde fois.", 0.3]
+      ]
+    }
+  ]
+}
