@@ -1,0 +1,8 @@
+# fichiers intermédiaires, régénérables par les scripts
+rendu/plans/
+rendu/plans.txt
+rendu/image_seule.mp4
+audio/musique.wav
+audio/effets.wav
+audio/mix_avant_norme.wav
+__pycache__/

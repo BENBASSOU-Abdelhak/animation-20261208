@@ -1,0 +1,35 @@
+{
+  "_description": "Lexique de prononciation personnalisé pour la voix off. Chaque entrée remplace la phonétisation automatique (espeak-ng) par l'API donnée. Les clés sont comparées sans tenir compte de la casse, mot entier.",
+  "Lustig": {
+    "api": "lˈustiɡ",
+    "note": "Nom autrichien : « Loustig », u fermé et g dur, comme en allemand, pas « Lus-tigue » à la française."
+  },
+  "Victor": {
+    "api": "viktˈɔʁ",
+    "note": "Prénom à la française."
+  },
+  "Crillon": {
+    "api": "kʁˈi jˈɔ̃",
+    "note": "Hôtel de Crillon : « Cri-yon », ll mouillé. Écrit en deux syllabes accentuées : la forme liée « kʁijˈɔ̃ » était entendue « Crayon » 4 fois sur 4 par la reconnaissance vocale, celle-ci est entendue « Crillon » 3 fois sur 4 (la sélection de prises fait le reste)."
+  },
+  "Eiffel": {
+    "api": "ɛfˈɛl",
+    "note": "« É-fel », pas « Aï-fel » à l'anglaise."
+  },
+  "Poisson": {
+    "api": "pwasˈɔ̃",
+    "note": "André Poisson, ferrailleur : comme le mot « poisson »."
+  },
+  "André": {
+    "api": "ɑ̃dʁˈe",
+    "note": "Prénom."
+  },
+  "1925": {
+    "api": "mil nœf sɑ̃ vɛ̃t sˈɛ̃k",
+    "note": "Millésime lu « mille neuf cent vingt-cinq », avec le t de vingt prononcé."
+  },
+  "haut-de-forme": {
+    "api": "ˈo dœ fˈɔʁm",
+    "note": "Chapeau : « o-de-forme », e bien audible ; sans lui, on entendait « haute forme »."
+  }
+}

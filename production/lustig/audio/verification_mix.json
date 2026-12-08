@@ -1,0 +1,15 @@
+{
+  "fichier": "echantillon_lustig_20s.mp4",
+  "texte_entendu": "Paris, mai 1925, à l'hôtel de Crayon, un homme en eau de forme vend la Tour Eiffel. Pas une maquette, la vraie, 7300 tonnes de fer. Un ferrailleur, André Poisson signe et il paie. Un seul problème, la Tour n'était pas à vendre. Voici comment Victor Lustig a vendu la Tour Eiffel.",
+  "taux_erreur_mots": 0.0328,
+  "ecarts": [
+    {
+      "script": "crillon",
+      "entendu": "crayon"
+    },
+    {
+      "script": "haut",
+      "entendu": "eau"
+    }
+  ]
+}
