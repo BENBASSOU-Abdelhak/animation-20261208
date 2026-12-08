@@ -50,6 +50,7 @@ class Scene:
         self.lum.set_operator(cairo.OPERATOR_ADD)
         self.emi.set_operator(cairo.OPERATOR_ADD)
         self.flou, self.vignette, self.halo = flou, vignette, halo
+        self.noir = 0.0                      # fondu au noir final (0 → 1)
 
     def camera(self, zoom=1.0, cx=L / 2, cy=H / 2):
         """Même cadrage sur l'image, la lumière et les halos."""
@@ -117,6 +118,8 @@ class Scene:
         img = img * Scene._vig[self.vignette]
         hud = _lire(self.s_hud).astype(np.float32) / 255        # alpha prémultiplié, ordre BGRA
         img = hud[:, :, 2::-1] + img * (1 - hud[:, :, 3:4])
+        if self.noir > 0:
+            img = img * (1 - self.noir)
         rng = np.random.default_rng(indice)
         bruit = rng.normal(0, grain / 255, (H // 2, L // 2, 1)).astype(np.float32)
         img = img + bruit.repeat(2, 0).repeat(2, 1)

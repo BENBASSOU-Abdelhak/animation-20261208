@@ -36,5 +36,13 @@
   "Victor": {
     "ecriture": "Victor",
     "note": "Prénom à la française, r final prononcé."
+  },
+  "Vienne": {
+    "ecriture": "Vienne",
+    "note": "La capitale autrichienne : « Viène »."
+  },
+  "pot-de-vin": {
+    "ecriture": "pot-de-vin",
+    "note": "« po-d'vin », lié."
   }
 }

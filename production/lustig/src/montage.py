@@ -9,7 +9,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent.parent
 IPS = 30                 # images par seconde
 LARGEUR, HAUTEUR = 1920, 1080
-DUREE = 22.4             # durée totale de l'échantillon (s)
+DUREE = 45.0             # durée totale de l'échantillon (s)
 
 _timing = json.loads((ICI / "audio" / "voix_off_timing.json").read_text(encoding="utf-8"))
 _verif = json.loads((ICI / "audio" / "verification_voix.json").read_text(encoding="utf-8"))
@@ -47,7 +47,13 @@ PLANS = [
     ("P4a_poisson", _q(_c3), _q(_c4)),
     ("P4b_signature", _q(_c4), _q(_c5)),
     ("P5_carton", _q(_c5), _q(_c6)),
-    ("P6_rue_titre", _q(_c6), DUREE),
+    ("P6_rue_titre", _q(_c6), _q(R["v7"]["debut"] - 0.40)),
+    ("P7_journal", _q(R["v7"]["debut"] - 0.40), _q(R["v8"]["debut"] - 0.12)),
+    ("P8_faux_papier", _q(R["v8"]["debut"] - 0.12), _q(R["v9"]["debut"] - 0.12)),
+    ("P9a_pot_de_vin", _q(R["v9"]["debut"] - 0.12), _q(R["v9b"]["debut"] - 0.10)),
+    ("P9b_gare", _q(R["v9b"]["debut"] - 0.10), _q(R["v10"]["debut"] - 0.12)),
+    ("P10_honte", _q(R["v10"]["debut"] - 0.12), _q(R["v11"]["debut"] - 0.12)),
+    ("P11_retour", _q(R["v11"]["debut"] - 0.12), DUREE),
 ]
 
 # --- Événements (en secondes, temps absolu) ------------------------------------------
@@ -74,6 +80,22 @@ EV = {
     "chapeau": mot("vendu", R["v6"]["debut"]) - 0.15,
     "clin_oeil": mot("vendu", R["v6"]["debut"]) + 0.15,
     "titre": mot("tour", R["v6"]["debut"]) - 0.05,
+    # --- deuxième partie (22 s → 45 s)
+    "journal_titre": mot("tour", R["v7"]["debut"]) - 0.05,
+    "journal_cercle": mot("fortune") - 0.05,
+    "papier": mot("faux") - 0.08,
+    "tampon_ministere": mot("ministère", R["v8"]["debut"]) + 0.15,
+    "six": mot("six") - 0.05,
+    "enveloppe": R["v9"]["debut"] + 0.55 * (R["v9"]["fin"] - R["v9"]["debut"]) - 0.25,
+    "main_gantee": R["v9"]["fin"] - 0.35,
+    "gare_etiquette": R["v9b"]["debut"] + 0.15,
+    "train_part": R["v9b"]["fin"] - 0.25,
+    "plainte": R["v10"]["debut"] + 0.25,
+    "plainte_barree": mot("jamais") - 0.03,
+    "juin": mot("mois") - 0.10,
+    "lustig_revient": mot("revient") - 0.12,
+    "pancarte2": mot("seconde") - 0.10,
+    "fin": R["v11"]["fin"] + 0.10,
 }
 
 if __name__ == "__main__":

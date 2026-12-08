@@ -136,7 +136,9 @@ def p1_paris_nuit(t):
 
 
 # ================================================================== le salon de l'hôtel de Crillon (décor de P2 et P4a)
-def salon(sc, t, zoom_poisson=False):
+def salon(sc, t, zoom_poisson=False, tp=None, mois="MAI", bis=False):
+    """bis : la seconde vente, un mois plus tard (autres clients, calendrier, pancarte « ENCORE ! »)."""
+    tp = EV["pancarte_tombe"] if tp is None else tp
     c = sc.art
     c.rectangle(-300, -300, L + 600, H + 600)
     source(c, "#7C95A8")
@@ -160,7 +162,7 @@ def salon(sc, t, zoom_poisson=False):
     boite(c, 136, 150, 156, 46, "#D9B45A", r=6)
     ecrit(c, "SALON BLEU", 214, 184, 26, ENCRE)
     # calendrier, pendule, plan encadré
-    calendrier(c, 420, 190, 120)
+    calendrier(c, 420, 190, 120, mois=mois)
     horloge(c, 660, 250, 58, heure=23.1)
     boite(c, 806, 168, 328, 268, "#D9B45A")
     boite(c, 826, 188, 288, 228, "#27507A", ep=3)
@@ -170,14 +172,14 @@ def salon(sc, t, zoom_poisson=False):
     ecrit(c, "300 m", 1086, 312, 18, "#DCE8F5", angle=-math.pi / 2)
     fenetre_nuit(c, sc, 1440, 170, 300, 400, t)
     # la pancarte tombe du plafond
-    kp = claque(t, EV["pancarte_tombe"], 0.2, 1.8)
+    kp = claque(t, tp, 0.2, 1.8)
     if kp > 0:
-        yp = -260 + 480 * min(kp, 1.2) + ressort(t, EV["pancarte_tombe"] + 0.2, 4, 7) * 14
+        yp = -260 + 480 * min(kp, 1.2) + ressort(t, tp + 0.2, 4, 7) * 14
         for dx in (-90, 90):
             trait(c, [(1255 + dx, -40), (1255 + dx, yp + 10)], ENCRE, 3)
         c.save()
         c.translate(1255, yp)
-        c.rotate(ressort(t, EV["pancarte_tombe"] + 0.15, 2.4, 4) * 0.05)
+        c.rotate(ressort(t, tp + 0.15, 2.4, 4) * 0.05)
         boite(c, -128, 0, 256, 190, CREME, r=8)
         c.rectangle(-116, 12, 232, 166)
         c.set_line_width(5)
@@ -187,23 +189,34 @@ def salon(sc, t, zoom_poisson=False):
         tour(c, -62, 168, 88, couleur="#8A6B52", ep=2.4, treillis=False, fenetres=CREME)
         ecrit(c, "TOUR", 44, 108, 30, ENCRE)
         ecrit(c, "EIFFEL", 44, 144, 30, ENCRE)
+        if bis:
+            c.save()
+            c.translate(40, 182)
+            c.rotate(-0.22)
+            boite(c, -92, -24, 184, 48, "#FFD75E", r=6)
+            ecrit(c, "ENCORE !", 0, 12, 34, "#C9362B")
+            c.restore()
         c.restore()
         sc.lueur(1255, yp + 95, 260, CHAUD, 0.75)
     # --- les ferrailleurs, assis derrière la table
-    choc = t >= EV["pancarte_tombe"] + 0.12
-    hop = max(0.0, ressort(t, EV["pancarte_tombe"] + 0.12, 3.2, 6)) * 16
+    choc = t >= tp + 0.12
+    hop = max(0.0, ressort(t, tp + 0.12, 3.2, 6)) * 16
     vend = t >= EV["bandeau_poisson"] + 0.1 and zoom_poisson
 
     def cl(*ts):
         return oeil_clignant(t, ts)
 
-    perso(c, 930, 770, 1.22, corps="#4E6E8E", chapeau="casquette", couleur_chapeau="#3B4A5E", face=-1, assis=True, cravate=None,
+    perso(c, 930, 770, 1.22, corps="#7A5C8E" if bis else "#4E6E8E", chapeau="melon" if bis else "casquette",
+          couleur_chapeau="#2E2A36" if bis else "#3B4A5E", face=-1, assis=True, cravate=None,
           col=None, detail="bretelles", regard=(-1, 0), sourcils="haut" if choc else "neutre", bouche="o" if choc else "neutre",
           saut=hop, cligne=cl(4.3, 6.1, 12.6), couleur_cheveux="#3A2A22")
-    perso(c, 1130, 770, 1.22, corps="#5F7A52", cheveux="couronne", couleur_cheveux="#8A8A8A", face=-1, assis=True, col="#E8E2D0",
+    perso(c, 1130, 770, 1.22, corps="#8E6E3E" if bis else "#5F7A52", cheveux="raie" if bis else "couronne",
+          couleur_cheveux="#B5622E" if bis else "#8A8A8A", face=-1, assis=True, col="#E8E2D0",
           detail="tablier", regard=(-1, -0.3), sourcils="haut" if choc else "fronce", bouche="o" if choc else "neutre",
           saut=hop * 0.7, cligne=cl(3.6, 5.4, 13.4), peau="#E9B98A")
-    poisson(c, 1340, 770, 1.26, face=-1, assis=True,
+    autre = dict(corps="#3E6E7A", chapeau="casquette", couleur_chapeau="#6B4A33", moustache="fine", detail="bretelles",
+                 cravate=None) if bis else {}
+    poisson(c, 1340, 770, 1.26, face=-1, assis=True, **autre,
             regard=(0.2, 0) if vend else (-1, -0.2), sourcils="haut" if (vend or choc) else "inquiet",
             bouche="ouverte" if vend else ("o" if choc else "neutre"), sueur=choc and not vend,
             saut=hop * 0.9 + (max(0.0, ressort(t, EV["bandeau_poisson"] + 0.1, 3, 6)) * 18 if zoom_poisson else 0),
@@ -634,3 +647,7 @@ FONCTIONS = {
     "P5_carton": p5_carton,
     "P6_rue_titre": p6_rue_titre,
 }
+
+from plans_suite import SUITE  # noqa: E402  (deuxième partie : importée ici, une fois les outils communs définis)
+
+FONCTIONS.update(SUITE)

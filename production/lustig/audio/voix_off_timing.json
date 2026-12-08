@@ -1,77 +1,139 @@
 {
-  "duree": 21.636,
+  "duree": 43.817,
   "synthese": "ElevenLabs eleven_v4 · voix « Yann - Warm & Deep Storyteller » (rlqCQzyNTVyUMPGBqC31)",
-  "texte_synthetise": "Paris, mai mille neuf cent vingt-cinq. À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel. Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. Un ferrailleur, André Poisson, signe, et il paie. Un seul problème : la tour n'était pas à vendre. Voici comment Victor Loustig a vendu la tour Eiffel.",
-  "prise_retenue": "prise_1.mp3",
+  "texte_synthetise": "Paris, mai mille neuf cent vingt-cinq. À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel. Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. Un ferrailleur, André Poisson, signe, et il paie. Un seul problème : la tour n'était pas à vendre. Voici comment Victor Loustig a vendu la tour Eiffel.\nTout commence par un article de journal : la tour rouille, et son entretien coûte une fortune. Loustig se fabrique un faux papier à en-tête du ministère, et convoque six ferrailleurs. Poisson paie, pot-de-vin compris. Loustig file à Vienne avec la valise. Trop honteux, Poisson ne porte jamais plainte. Alors, un mois plus tard, Loustig revient... pour vendre la tour une seconde fois.",
+  "prises_retenues": [
+    "prise_1.mp3",
+    "suite_1.mp3"
+  ],
   "reprises_retenues": {
-    "v2": "v2_reprise_2.mp3"
+    "v2": "v2_reprise_2.mp3",
+    "v8": "v8_reprise_2.mp3"
   },
   "prises": [
     {
       "prise": "prise_1.mp3",
-      "erreurs": 5,
+      "erreurs": 4,
       "entendu": "Paris, mai 1925. A l 'hôtel de Crillon, un homme en haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n 'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel."
     },
     {
       "prise": "prise_2.mp3",
-      "erreurs": 5,
+      "erreurs": 4,
       "entendu": "Paris, mai 1925. A l 'hôtel de Crillon, un homme en haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n 'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel."
     },
     {
       "prise": "v2_reprise_1.mp3",
       "replique": "v2",
-      "erreurs": 4,
+      "erreurs": 1,
       "entendu": "A l'hôtel de Crion, un homme en chapeau haute forme vend la tour Eiffel."
     },
     {
       "prise": "v2_reprise_2.mp3",
       "replique": "v2",
-      "erreurs": 3,
+      "erreurs": 1,
       "entendu": "À l'hôtel de Crion, un homme en chapeau haute forme vend la tour Eiffel."
+    },
+    {
+      "prise": "suite_1.mp3",
+      "erreurs": 0,
+      "entendu": "Tout commence par un article de journal. La tour rouille et son entretien coûte une fortune. Lustig se fabrique un faux papier à en -tête du ministère et convoque six ferrailleurs. Poisson paie, pot de vin compris. Lustig file à Vienne avec la valise. Trop honteux, Poisson ne porte jamais plainte. Alors, un mois plus tard, Lustig revient, pour vendre la tour une seconde fois."
+    },
+    {
+      "prise": "suite_2.mp3",
+      "erreurs": 0,
+      "entendu": "Tout commence par un article de journal. La tour rouille et son entretien coûte une fortune. Lustig se fabrique un faux papier à en -tête du ministère et convoque six ferrailleurs. Poisson paie, pot de vin compris. Lustig file à Vienne avec la valise. Trop honteux, Poisson ne porte jamais plainte. Alors, un mois plus tard, Lustig revient, pour vendre la tour une seconde fois."
+    },
+    {
+      "prise": "v8_reprise_1.mp3",
+      "replique": "v8",
+      "erreurs": 0,
+      "entendu": "Lustig se fabrique un faux papier à en-tête du ministère et convoque six ferrailleurs."
+    },
+    {
+      "prise": "v8_reprise_2.mp3",
+      "replique": "v8",
+      "erreurs": 0,
+      "entendu": "Lustig se fabrique un faux papier à en-tête du ministère et convoque six ferrailleurs."
     }
   ],
   "repliques": [
     {
       "id": "v1",
       "texte": "Paris, mai 1925.",
-      "debut": 0.38,
-      "fin": 2.439
+      "debut": 0.33,
+      "fin": 2.389
     },
     {
       "id": "v2",
       "texte": "À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel.",
-      "debut": 3.019,
-      "fin": 7.026
+      "debut": 2.819,
+      "fin": 6.826
     },
     {
       "id": "v3",
       "texte": "Pas une maquette. La vraie.",
-      "debut": 7.606,
-      "fin": 9.158
+      "debut": 7.256,
+      "fin": 8.808
     },
     {
       "id": "v3b",
       "texte": "Sept mille trois cents tonnes de fer.",
-      "debut": 9.588,
-      "fin": 11.444
+      "debut": 9.188,
+      "fin": 11.044
     },
     {
       "id": "v4",
       "texte": "Un ferrailleur, André Poisson, signe, et il paie.",
-      "debut": 12.074,
-      "fin": 15.023
+      "debut": 11.474,
+      "fin": 14.423
     },
     {
       "id": "v5",
       "texte": "Un seul problème : la tour n'était pas à vendre.",
-      "debut": 15.653,
-      "fin": 18.079
+      "debut": 14.853,
+      "fin": 17.279
     },
     {
       "id": "v6",
       "texte": "Voici comment Victor Lustig a vendu la tour Eiffel.",
-      "debut": 18.759,
-      "fin": 21.536
+      "debut": 17.759,
+      "fin": 20.536
+    },
+    {
+      "id": "v7",
+      "texte": "Tout commence par un article de journal : la tour rouille, et son entretien coûte une fortune.",
+      "debut": 21.266,
+      "fin": 26.634
+    },
+    {
+      "id": "v8",
+      "texte": "Lustig se fabrique un faux papier à en-tête du ministère, et convoque six ferrailleurs.",
+      "debut": 27.034,
+      "fin": 31.691
+    },
+    {
+      "id": "v9",
+      "texte": "Poisson paie, pot-de-vin compris.",
+      "debut": 32.091,
+      "fin": 33.677
+    },
+    {
+      "id": "v9b",
+      "texte": "Lustig file à Vienne avec la valise.",
+      "debut": 33.987,
+      "fin": 35.841
+    },
+    {
+      "id": "v10",
+      "texte": "Trop honteux, Poisson ne porte jamais plainte.",
+      "debut": 36.241,
+      "fin": 38.661
+    },
+    {
+      "id": "v11",
+      "texte": "Alors, un mois plus tard, Lustig revient... pour vendre la tour une seconde fois.",
+      "debut": 39.091,
+      "fin": 43.717
     }
   ]
 }

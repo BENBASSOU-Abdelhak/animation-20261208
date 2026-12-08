@@ -1,6 +1,6 @@
 {
-  "fichier": "sample.mp4",
-  "texte_entendu": "Paris, mai 1925. A l'hôtel de Crillon, un homme en chapeau haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel.",
+  "fichier": "video.mp4",
+  "texte_entendu": "Paris, mai 1925. A l'hôtel de Crillon, un homme en chapeau haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel. Tout commence par un article de journal. La tour rouille et son entretien coûte une fortune. Lustig se fabrique un faux papier à en-tête du ministère et convoque six ferrailleurs. Poisson paie, pot de vin compris. Lustig file à Vienne avec la valise. Trop honteux, Poisson ne porte jamais plainte. Alors, un mois plus tard, Lustig revient. Pour vendre la tour une seconde fois.",
   "taux_erreur_mots": 0.0,
   "ecarts": []
 }

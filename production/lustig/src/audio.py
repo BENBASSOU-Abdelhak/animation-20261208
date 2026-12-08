@@ -20,7 +20,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from montage import DUREE, EV, PLANS  # noqa: E402
+from montage import DUREE, EV, PLANS, R as R_  # noqa: E402
 
 ICI = Path(__file__).resolve().parent.parent
 SR = 48000
@@ -157,21 +157,35 @@ def musique():
             poser(p, piano([freq(n) for n in notes_piano], 1.4), t, 0.16, -0.25)
         if b % 4 == 1:
             poser(p, piano([freq(n) for n in notes_piano[1:]], 0.8), t + TEMPS * 0.66, 0.11, -0.25)
-    # musette : la mélodie, deux fois (ouverture puis rue)
-    for depart in (0.0, DEBUT["P6_rue_titre"] - 0.6):
+    # musette : la mélodie revient à chaque étape du récit
+    reprises = [(0.0, DEBUT["P3_balance"]), (DEBUT["P6_rue_titre"] - 0.6, EV["titre"]),
+                (DEBUT["P8_faux_papier"], DEBUT["P9a_pot_de_vin"]), (DEBUT["P9b_gare"], DEBUT["P10_honte"]),
+                (DEBUT["P11_retour"], EV["fin"])]
+    for depart, limite in reprises:
         for (tb, note, dur) in MELODIE:
             tt = depart + tb * TEMPS
-            if tt < (DEBUT["P3_balance"] if depart == 0 else EV["titre"]):
+            if tt < limite:
                 poser(p, musette(freq(note), dur * TEMPS * 0.95), tt, 0.10, 0.3)
-    # retrait de la musique pendant le carton (P5) : on ne garde qu'un souffle grave
     t = np.arange(N) / SR
-    a, b = DEBUT["P5_carton"], FIN["P5_carton"]
-    retrait = np.clip(np.minimum((t - a) / 0.08, (b - t) / 0.15), 0, 1)
-    p *= (1 - 0.88 * retrait)[:, None]
-    # coupure nette sur le titre (le coup d'orchestre prend le relais)
-    p[int(EV["titre"] * SR):] *= np.exp(-(t[int(EV["titre"] * SR):] - EV["titre"]) / 0.25)[:, None]
-    # coup d'orchestre : accord de ré mineur, cuivres (dents de scie) + timbale + cymbale
-    d = DUREE - EV["titre"]
+    # retrait de la musique pendant le carton (P5) : on ne garde qu'un souffle grave ; demi-retrait sur la honte (P10)
+    for nom, force in (("P5_carton", 0.88), ("P10_honte", 0.55)):
+        a, b = DEBUT[nom], FIN[nom]
+        retrait = np.clip(np.minimum((t - a) / 0.08, (b - t) / 0.15), 0, 1)
+        p *= (1 - force * retrait)[:, None]
+    # coupure nette sur le titre (le coup d'orchestre prend le relais), puis la musique revient avec le journal
+    i0, i1 = int(EV["titre"] * SR), int(DEBUT["P7_journal"] * SR)
+    p[i0:i1] *= np.exp(-(t[i0:i1] - EV["titre"]) / 0.25)[:, None]
+    p[i1:] *= np.clip((t[i1:] - DEBUT["P7_journal"]) / 0.6, 0, 1)[:, None]
+    # même chose à la toute fin
+    i2 = int(EV["fin"] * SR)
+    p[i2:] *= np.exp(-(t[i2:] - EV["fin"]) / 0.25)[:, None]
+    poser(p, coup_orchestre(3.2), EV["titre"], 0.7)
+    poser(p, coup_orchestre(DUREE - EV["fin"]), EV["fin"], 0.7)
+    return p
+
+
+def coup_orchestre(d):
+    """Accord de ré mineur : cuivres (dents de scie) + timbale + cymbale."""
     n = int(d * SR)
     tt = np.arange(n) / SR
     coup = np.zeros(n)
@@ -180,10 +194,9 @@ def musique():
             coup += 2 * ((freq(m) * (1 + desac) * tt) % 1) - 1
     coup = passe_bas(coup, 3200) * np.exp(-tt / 0.9) * np.minimum(1, tt / 0.01)
     timbale = np.sin(2 * np.pi * (55 * tt - 10 * tt * tt)) * np.exp(-tt / 0.6)
-    cymb = passe_haut(bruit(d), 5000) * np.exp(-tt / 1.2)
-    coup = coup / np.abs(coup).max() * 0.5 + timbale * 0.6 + cymb[:n] * 0.12
-    poser(p, coup.astype(np.float32), EV["titre"], 0.7)
-    return p
+    cymb = passe_haut(bruit(d), 5000)[:n] * np.exp(-tt / 1.2)
+    coup = coup / np.abs(coup).max() * 0.5 + timbale * 0.6 + cymb * 0.12
+    return (coup * np.minimum(1, (d - tt) / 0.15)).astype(np.float32)
 
 
 # ------------------------------------------------------------------ effets
@@ -271,7 +284,7 @@ def effets():
     poser(p, pluie_continue(0, FIN["P1_paris_nuit"], 0.05), 0)
     poser(p, pluie_continue(DEBUT["P2_salon_crillon"], FIN["P2_salon_crillon"], 0.010, sourd=True),
           DEBUT["P2_salon_crillon"])
-    poser(p, pluie_continue(DEBUT["P6_rue_titre"], DUREE, 0.05), DEBUT["P6_rue_titre"])
+    poser(p, pluie_continue(DEBUT["P6_rue_titre"], FIN["P6_rue_titre"], 0.05), DEBUT["P6_rue_titre"])
     # P1 : la tour s'allume (« clac » électrique)
     poser(p, tic(1200, 0.04), 0.10, 0.5, 0.3)
     poser(p, souffle(0.25, 400, 2500), EV["etiquette_paris"] - 0.12, 0.25)
@@ -322,6 +335,64 @@ def effets():
     poser(p, ding(2637, 0.7), EV["clin_oeil"], 0.18, 0.1)
     poser(p, ding(3520, 0.5), EV["clin_oeil"] + 0.06, 0.12, 0.2)
     poser(p, souffle(0.35, 300, 3000), EV["titre"] - 0.3, 0.5)
+    # ---------------- deuxième partie
+    # P7 : le journal qu'on déplie, le surlignage, le cercle rouge
+    poser(p, grattement(0.35, 800, 5000, 14), DEBUT["P7_journal"] + 0.05, 0.22, 0.2)
+    poser(p, grattement(0.22, 1500, 6000, 50), EV["journal_titre"], 0.3, 0.0)
+    poser(p, grattement(0.30, 1500, 6000, 45), EV["journal_cercle"], 0.35, 0.1)
+    # P8 : machine à écrire, la feuille brandie, le tampon, les six portraits
+    tt = R_["v8"]["debut"]
+    while tt < EV["papier"] - 0.1:
+        poser(p, tic(2200 + RNG.uniform(-300, 300), 0.03), tt, 0.14, -0.4)
+        tt += 0.09
+    poser(p, ding(2349, 0.4), EV["papier"] - 0.12, 0.07, -0.4)
+    poser(p, souffle(0.22, 800, 4000), EV["papier"] - 0.04, 0.4, 0.5)
+    poser(p, passe_bas(impact(0.5), 400).astype(np.float32), EV["tampon_ministere"] + 0.04, 0.45, 0.5)
+    for k in range(6):
+        poser(p, pop(500 + 90 * k, 900 + 120 * k, 0.07), EV["six"] + k * 0.09, 0.3, -0.7 + 0.25 * k)
+    # P9a : les billets glissent, l'enveloppe claque, la main ramasse
+    poser(p, souffle(0.4, 1500, 5000), DEBUT["P9a_pot_de_vin"] + 0.02, 0.2, 0.5)
+    poser(p, grattement(0.3, 1200, 5000, 12), DEBUT["P9a_pot_de_vin"] + 0.12, 0.08, 0.5)
+    poser(p, passe_bas(pop(260, 120, 0.12), 2000).astype(np.float32), EV["enveloppe"] + 0.05, 0.6, -0.3)
+    poser(p, souffle(0.3, 600, 3000), EV["main_gantee"], 0.35, -0.5)
+    # P9b : vapeur, pas sur le quai, sifflet, le train s'ébranle
+    d = FIN["P9b_gare"] - DEBUT["P9b_gare"]
+    vap = passe_bande(bruit(d), 1800, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * np.arange(int(d * SR)) / SR))
+    vap *= np.minimum(1, np.minimum(np.arange(len(vap)) / (0.08 * SR), (len(vap) - np.arange(len(vap))) / (0.08 * SR)))
+    poser(p, vap.astype(np.float32), DEBUT["P9b_gare"], 0.035, -0.6)
+    tp = DEBUT["P9b_gare"] + 0.1
+    while tp < EV["train_part"] - 0.2:
+        poser(p, pas_chaussure(), tp, 0.4, -0.5 + (tp - DEBUT["P9b_gare"]) / d)
+        tp += 0.285
+    poser(p, pop(600, 250), EV["gare_etiquette"] - 0.08, 0.12, -0.6)
+    n = int(0.7 * SR)
+    ts = np.arange(n) / SR
+    sifflet = (np.sin(2 * np.pi * 1180 * ts + 0.6 * np.sin(2 * np.pi * 30 * ts)) + 0.6 * np.sin(2 * np.pi * 1570 * ts))
+    sifflet *= np.minimum(1, ts / 0.03) * np.minimum(1, (0.7 - ts) / 0.12)
+    poser(p, sifflet.astype(np.float32), EV["train_part"] - 0.25, 0.10, 0.4)
+    tc, pas_c = EV["train_part"], 0.26
+    while tc < FIN["P9b_gare"]:
+        poser(p, passe_bas(impact(0.3), 600).astype(np.float32), tc, 0.25, 0.2)
+        tc += pas_c
+        pas_c *= 0.82
+    # P10 : la pendule, la plainte, les deux traits rouges, la feuille qui tombe
+    tk = DEBUT["P10_honte"] + 0.2
+    while tk < FIN["P10_honte"]:
+        poser(p, tic(1500, 0.03), tk, 0.12, 0.7)
+        tk += 0.5
+    poser(p, souffle(0.22, 800, 4000), EV["plainte"] - 0.04, 0.35, -0.5)
+    poser(p, grattement(0.08, 1500, 6000, 60), EV["plainte_barree"], 0.5, -0.5)
+    poser(p, grattement(0.08, 1500, 6000, 60), EV["plainte_barree"] + 0.08, 0.5, -0.5)
+    poser(p, souffle(0.35, 3000, 500), EV["plainte_barree"] + 0.45, 0.3, -0.5)
+    # P11 : l'étiquette, les pas de Lustig, la pancarte retombe, le clin d'œil
+    poser(p, pop(600, 250), EV["juin"] - 0.08, 0.12, -0.6)
+    for k in range(2):
+        poser(p, pas_chaussure(), EV["lustig_revient"] + 0.02 + k * 0.14, 0.4, -0.7)
+    poser(p, souffle(0.15, 3000, 600), EV["pancarte2"] - 0.03, 0.4, 0.4)
+    poser(p, passe_bas(pop(260, 120, 0.12), 2000).astype(np.float32), EV["pancarte2"] + 0.12, 0.6, 0.4)
+    poser(p, ding(2093, 0.6), EV["pancarte2"] + 0.13, 0.08, 0.4)
+    poser(p, ding(2637, 0.7), EV["fin"] - 0.25, 0.18, -0.4)
+    poser(p, ding(3520, 0.5), EV["fin"] - 0.19, 0.12, -0.3)
     # coupes : micro-souffles aux changements de plan
     for nom, a0, _ in PLANS[1:]:
         if nom not in ("P5_carton",):
@@ -384,7 +455,8 @@ def main():
     gain_sfx = 10 ** (-6.0 * k / 20)
     gain_mus = 10 ** (gain_db / 20)
     # la musique réduite pendant P5 est déjà gérée ; on laisse le coup d'orchestre passer plein pot
-    gain_mus[int(EV["titre"] * SR):] = np.maximum(gain_mus[int(EV["titre"] * SR):], 0.7)
+    for a, b in ((EV["titre"], EV["titre"] + 1.6), (EV["fin"], DUREE)):
+        gain_mus[int(a * SR):int(b * SR)] = np.maximum(gain_mus[int(a * SR):int(b * SR)], 0.7)
     # voix : léger traitement (passe-haut, présence), centrée
     v = passe_haut(voix, 80)
     v = v + 0.25 * passe_bande(v, 2500, 5000)

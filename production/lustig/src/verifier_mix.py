@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verifier_voix import normaliser  # noqa: E402
 
 ICI = Path(__file__).resolve().parent.parent
-video = sys.argv[1] if len(sys.argv) > 1 else str(ICI.parent.parent / "out" / "sample.mp4")
+video = sys.argv[1] if len(sys.argv) > 1 else str(ICI.parent.parent / "out" / "video.mp4")
 brut = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                       capture_output=True, check=True).stdout
 a16 = np.frombuffer(brut, np.float32)
