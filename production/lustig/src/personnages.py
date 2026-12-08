@@ -1,263 +1,335 @@
-"""Personnages originaux et accessoires récurrents, dessinés en vecteurs et pilotés par une « pose ».
+"""Personnages originaux, construits sur le gabarit relevé dans la vidéo analysée (analyse/04, §2.1) :
 
-- Victor Lustig : grand, étroit, manteau prune évasé, tête en œuf, haut-de-forme, fine moustache
-  bouclée, cicatrice sur la joue gauche (détail historique), gants gris.
-- André Poisson : petit, carré comme une enclume, veste ocre rouille, chapeau melon,
-  moustache de morse, gros nez.
-- Ferrailleurs : silhouettes de dos, casquettes, liseré de lumière.
-- La tour Eiffel : silhouette treillissée, éclairage chaud.
+- tête : grand cercle (≈ 48 % de la hauteur), chair unie, dégradé radial vers la lumière,
+  liseré lumineux en croissant du côté de la source, ombre douce du côté opposé ;
+- corps : haricot sans cou ; vêtement = un aplat + quelques traits (col, cravate, boutons) ;
+- membres : simples traits noirs, pas de mains (un petit moignon tout au plus) ;
+- visage : deux petits ovales noirs avec reflet, sourcils en arc fin, pas de nez,
+  bouche en arc ou bouche ouverte rouge et blanche ; chaque personnage = un ou deux attributs.
+
+Personnages (originaux) :
+- Victor Lustig : haut-de-forme à ruban prune, manteau prune, moustache fine bouclée,
+  cicatrice sur la joue gauche (détail historique), moignons gris (gants).
+- André Poisson : chapeau melon, moustache de morse, joues rouges, veste ocre, corps large.
+- Ferrailleurs : vus de dos, casquettes.
+
+Repère : pieds en (0, 0), l'axe y vers le bas (les hauteurs sont négatives).
 """
 import math
 
-from dessin import (ENCRE, EP, courbe, degrade_lin, degrade_rad, ellipse, halo, membre, poly, remplir_tracer,
-                    rrect, source, trait)
+import cairo
 
-PRUNE_OMBRE, PRUNE, PRUNE_CLAIR = "#3A1C42", "#5B2D63", "#7E4688"
-PEAU_L, PEAU_L_OMBRE = "#E9C29E", "#C9977A"
-GANT = "#C3BCCD"
-CHAPEAU = "#1C1724"
+from dessin import ENCRE, EP, courbe, degrade_lin, degrade_rad, ellipse, halo, poly, remplir_tracer, rgb, rrect, \
+    source, trait
 
-OCRE_OMBRE, OCRE, OCRE_CLAIR = "#7A3B1C", "#B4612C", "#D98A47"
-PEAU_P, PEAU_P_OMBRE = "#E8B28C", "#C68663"
-MELON = "#2E221D"
-MOUSTACHE_P = "#5A3A28"
+PRUNE_OMBRE, PRUNE, PRUNE_CLAIR = "#3A1C46", "#5E2E6E", "#8A4C9C"
+OCRE_OMBRE, OCRE, OCRE_CLAIR = "#7E3F1E", "#B9662E", "#DE9450"
+PEAU = ("#FADDB2", "#EBB984", "#A86F43")   # clair, base, ombre
+GANT = "#BDB6C8"
 
-
-def ik(epaule, cible, l1, l2, pli=1):
-    """Cinématique inverse à deux segments : renvoie le coude et la main (la main est ramenée à portée)."""
-    ex, ey = epaule
-    dx, dy = cible[0] - ex, cible[1] - ey
-    d = max(1e-3, min(math.hypot(dx, dy), l1 + l2 - 1e-3))
-    a = math.atan2(dy, dx)
-    cosb = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)
-    b = math.acos(max(-1, min(1, cosb)))
-    coude = (ex + l1 * math.cos(a + pli * b), ey + l1 * math.sin(a + pli * b))
-    main = (ex + d * math.cos(a), ey + d * math.sin(a))
-    return coude, main
+# gabarit commun (unités : s = 1)
+JAMBE = 72          # longueur des jambes
+CORPS_H = 182       # hauteur du corps-haricot
+R_TETE = 104        # rayon de la tête
+COU = 26            # recouvrement tête / corps (pas de cou)
 
 
-# ============================================================================== LUSTIG
-LUSTIG_DEFAUT = dict(incl=0.0, tete=0.0, regard=0.0, clin=0.0, sourire=0.4, chapeau=0.0,
-                     main_d=(98, -250), main_g=(-98, -250), doigt_d=False, marche=None, sourcil=0.0,
-                     lumiere=1.0)
+# ------------------------------------------------------------------ éléments du gabarit
+def corps_haricot(c, larg_bas, larg_haut, y_bas, y_haut, remplissage):
+    """Corps en haricot : base arrondie large, haut plus étroit, épaules tombantes."""
+    lb, lh = larg_bas / 2, larg_haut / 2
+    h = y_bas - y_haut
+    c.move_to(-lh, y_haut + 10)
+    c.curve_to(-lh - 6, y_haut - 8, lh + 6, y_haut - 8, lh, y_haut + 10)
+    c.curve_to(lh + h * 0.10, y_haut + h * 0.35, lb + 8, y_bas - h * 0.30, lb, y_bas - h * 0.08)
+    c.curve_to(lb - 6, y_bas + 6, -lb + 6, y_bas + 6, -lb, y_bas - h * 0.08)
+    c.curve_to(-lb - 8, y_bas - h * 0.30, -lh - h * 0.10, y_haut + h * 0.35, -lh, y_haut + 10)
+    c.close_path()
+    remplir_tracer(c, remplissage)
+
+
+def tete_ronde(c, cx, cy, r, lumiere=(0.6, -0.5), rim="#FFE3A6", force_rim=1.0, peau=PEAU):
+    """Tête-cercle éclairée : dégradé vers la lumière, ombre propre opposée, liseré en croissant."""
+    lx, ly = lumiere
+    n = math.hypot(lx, ly) or 1
+    lx, ly = lx / n, ly / n
+    g = degrade_rad(cx + lx * r * 0.35, cy + ly * r * 0.35, r * 1.55,
+                    [(0, peau[0]), (0.45, peau[1]), (1, peau[2])])
+    c.arc(cx, cy, r, 0, 2 * math.pi)
+    remplir_tracer(c, g, contour=False)
+    c.save()
+    c.arc(cx, cy, r, 0, 2 * math.pi)
+    c.clip()
+    # liseré lumineux : disque moins disque décalé (croissant du côté de la lumière)
+    if force_rim > 0:
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        c.arc(cx, cy, r, 0, 2 * math.pi)
+        c.new_sub_path()
+        c.arc(cx - lx * r * 0.11, cy - ly * r * 0.11, r, 0, 2 * math.pi)
+        rr, gg, bb, _ = rgb(rim)
+        c.set_source_rgba(rr, gg, bb, 0.55 * force_rim)
+        c.fill()
+        c.arc(cx, cy, r, 0, 2 * math.pi)
+        c.new_sub_path()
+        c.arc(cx - lx * r * 0.045, cy - ly * r * 0.045, r, 0, 2 * math.pi)
+        c.set_source_rgba(1, 0.97, 0.88, 0.9 * force_rim)
+        c.fill()
+        c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    # reflet spéculaire doux, en haut côté lumière
+    halo(c, cx + lx * r * 0.45 - 0.2 * r, cy - r * 0.55, r * 0.45, "#FFFFFF", 0.22)
+    c.restore()
+    c.arc(cx, cy, r, 0, 2 * math.pi)
+    remplir_tracer(c, None)
+
+
+def yeux(c, cx, cy, r, etat="ouverts", regard=(0.0, 0.0), ecart=0.33, taille=1.0):
+    """Petits ovales noirs avec reflet ; 'fermes' (clignement), 'joie' (arcs), 'clin' (œil droit fermé)."""
+    for cote in (-1, 1):
+        ex = cx + cote * ecart * r + regard[0] * r * 0.08
+        ey = cy + regard[1] * r * 0.06
+        rx, ry = 0.068 * r * taille, 0.105 * r * taille
+        ferme = etat == "fermes" or (etat == "clin" and cote == 1)
+        if ferme:
+            courbe(c, (ex - rx * 1.4, ey + ry * 0.2), (ex - rx * 0.5, ey + ry * 0.9), (ex + rx * 0.5, ey + ry * 0.9),
+                   (ex + rx * 1.4, ey + ry * 0.2), ENCRE, 0.05 * r)
+        elif etat == "joie":
+            courbe(c, (ex - rx * 1.5, ey + ry * 0.5), (ex - rx * 0.6, ey - ry * 0.9), (ex + rx * 0.6, ey - ry * 0.9),
+                   (ex + rx * 1.5, ey + ry * 0.5), ENCRE, 0.05 * r)
+        else:
+            ellipse(c, ex, ey, rx, ry, "#140F1C", contour=False)
+            ellipse(c, ex + rx * 0.35, ey - ry * 0.4, rx * 0.38, rx * 0.38, "#FFFFFF", contour=False)
+
+
+def sourcils(c, cx, cy, r, gauche=(0.0, 0.0), droit=(0.0, 0.0), ecart=0.33, ep=0.04):
+    """Sourcils en arc fin. Chaque côté : (hauteur, inclinaison) ; hauteur > 0 = levé."""
+    for cote, (h, inc) in ((-1, gauche), (1, droit)):
+        bx = cx + cote * ecart * r
+        by = cy - 0.24 * r - h * 0.12 * r
+        w = 0.13 * r
+        y_int = by + inc * 0.06 * r     # bout intérieur (vers le nez)
+        y_ext = by - inc * 0.06 * r
+        xi, xe = bx - cote * w, bx + cote * w
+        courbe(c, (xi, y_int), (bx - cote * w * 0.3, by - 0.045 * r), (bx + cote * w * 0.3, by - 0.045 * r), (xe, y_ext),
+               ENCRE, ep * r)
+
+
+def bouche(c, cx, cy, r, forme="sourire", ouverture=0.0, coin=0.0):
+    """'sourire' (arc), 'malin' (arc asymétrique), 'o' (petit ovale), 'ouverte' (D rouge, dents, langue)."""
+    if forme == "o":
+        ellipse(c, cx, cy, 0.07 * r + 0.03 * r * ouverture, 0.08 * r + 0.07 * r * ouverture, "#5A1620",
+                ep=0.035 * r)
+        return
+    if forme == "ouverte":
+        w, h = 0.26 * r, (0.12 + 0.18 * ouverture) * r
+
+        def chemin():
+            c.move_to(cx - w, cy - 0.02 * r)
+            c.curve_to(cx - w * 0.4, cy + 0.02 * r, cx + w * 0.4, cy + 0.02 * r, cx + w, cy - 0.02 * r)
+            c.curve_to(cx + w * 0.8, cy + h, cx - w * 0.8, cy + h, cx - w, cy - 0.02 * r)
+            c.close_path()
+        c.save()
+        chemin()
+        c.clip_preserve()
+        source(c, "#6E1424")
+        c.fill()
+        rrect(c, cx - w, cy - 0.06 * r, 2 * w, 0.09 * r, 0.02 * r, "#FFFFFF", contour=False)
+        ellipse(c, cx + 0.03 * r, cy + h * 0.95, w * 0.55, h * 0.45, "#E0505A", contour=False)
+        c.restore()
+        chemin()
+        remplir_tracer(c, None, ep=0.04 * r)
+        return
+    w = 0.17 * r
+    if forme == "malin":
+        courbe(c, (cx - w, cy - 0.01 * r), (cx - w * 0.3, cy + 0.07 * r), (cx + w * 0.5, cy + 0.06 * r),
+               (cx + w * 1.15, cy - 0.07 * r - coin * 0.05 * r), ENCRE, 0.04 * r)
+    else:
+        courbe(c, (cx - w, cy - 0.02 * r), (cx - w * 0.4, cy + 0.08 * r), (cx + w * 0.4, cy + 0.08 * r),
+               (cx + w, cy - 0.02 * r), ENCRE, 0.04 * r)
+
+
+def membre_trait(c, a, b, ep=7.5, flexion=0.12):
+    """Bras ou jambe : un seul trait noir légèrement courbe."""
+    mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    nx, ny = -dy * flexion, dx * flexion
+    courbe(c, a, (mx + nx, my + ny), (mx + nx, my + ny), b, ENCRE, ep)
+
+
+def jambes(c, ecart, marche=None, pied="#0F0C14", longueur=JAMBE):
+    for cote in (-1, 1):
+        ang = 0.0 if marche is None else 0.42 * math.sin(marche + (0 if cote < 0 else math.pi))
+        hanche = (cote * ecart, -longueur)
+        pied_xy = (hanche[0] + longueur * math.sin(ang), -longueur + longueur * math.cos(ang))
+        membre_trait(c, hanche, pied_xy, 7.5, 0.0)
+        ellipse(c, pied_xy[0] + 7, pied_xy[1] - 4, 15, 7, pied, ep=4)
+
+
+# ------------------------------------------------------------------ Victor Lustig
+LUSTIG = dict(incl=0.0, tete=0.0, regard=(0.25, 0.0), yeux="ouverts", bouche="malin", ouverture=0.0,
+              sourcil_g=(0.6, -0.2), sourcil_d=(0.0, 0.5), chapeau=0.0, main_d=(85, -95), main_g=(-85, -95),
+              marche=None, lumiere=(0.7, -0.5), rim="#FFD9A0", force_rim=1.0, rebond=0.0)
 
 
 def lustig(c, x, y, s, **pose):
-    p = dict(LUSTIG_DEFAUT, **pose)
-    c.save()
-    c.translate(x, y)
-    c.scale(s, s)
-    c.rotate(p["incl"])
-
-    # --- jambes (marche : angle alterné)
-    phase = p["marche"]
-    for cote in (-1, 1):
-        ang = 0.0 if phase is None else 0.38 * math.sin(phase + (0 if cote < 0 else math.pi))
-        hanche = (cote * 30, -112)
-        pied = (hanche[0] + 112 * math.sin(ang), hanche[1] + 112 * math.cos(ang))
-        membre(c, [hanche, pied], "#221B2B", 30)
-        # chaussure pointue
-        c.save()
-        c.translate(*pied)
-        poly(c, [(-18, -6), (34 * (1 if cote > 0 else 0.9), -4), (40, 6), (-18, 8)], "#0F0C14", ep=5)
-        trait(c, [(-6, -2), (18, -2)], "#5E5670", 3)
-        c.restore()
-
-    # --- bras arrière (gauche du personnage = côté gauche de l'image)
-    ep_g = (-70, -418)
-    coude, main = ik(ep_g, p["main_g"], 130, 122, pli=1)
-    membre(c, [ep_g, coude, main], PRUNE_OMBRE, 34)
-    ellipse(c, main[0], main[1], 21, 21, GANT, ep=5)
-
-    # --- manteau
-    c.move_to(-78, -442)
-    c.curve_to(-96, -330, -112, -200, -126, -104)
-    c.line_to(126, -104)
-    c.curve_to(112, -200, 96, -330, 78, -442)
-    c.close_path()
-    g = degrade_lin(-130, 0, 130, 0, [(0, PRUNE_OMBRE), (0.55 if p["lumiere"] > 0 else 0.45, PRUNE),
-                                       (1, PRUNE_CLAIR if p["lumiere"] > 0 else PRUNE_OMBRE)])
-    remplir_tracer(c, g)
-    # chemise, plastron, cravate
-    poly(c, [(-26, -442), (0, -332), (26, -442)], "#EFE6D6", ep=5)
-    poly(c, [(-8, -430), (8, -430), (5, -360), (0, -350), (-5, -360)], "#2A1530", ep=4)
-    # revers
-    poly(c, [(-26, -442), (0, -332), (-34, -380), (-50, -440)], PRUNE_CLAIR, ep=5)
-    poly(c, [(26, -442), (0, -332), (34, -380), (50, -440)], PRUNE_CLAIR, ep=5)
-    trait(c, [(0, -332), (0, -110)], ENCRE, 5)
-    for by in (-300, -238, -176):
-        ellipse(c, -14, by, 6, 6, "#E3B341", ep=3)
-    # col relevé
-    poly(c, [(-56, -440), (-80, -506), (-30, -452)], PRUNE, ep=5)
-    poly(c, [(56, -440), (80, -506), (30, -452)], PRUNE_OMBRE, ep=5)
-
-    # --- tête (inclinable autour du cou)
-    c.save()
-    c.translate(0, -468)
-    c.rotate(p["tete"])
-    c.translate(0, 468)
-    tete_g = degrade_rad(18 * p["lumiere"], -575, 120, [(0, "#F6D8B9"), (0.6, PEAU_L), (1, PEAU_L_OMBRE)])
-    ellipse(c, 0, -546, 60, 82, tete_g)
-    # oreille
-    ellipse(c, -58, -540, 10, 16, PEAU_L_OMBRE, ep=4)
-    # sourcils (anguleux, le gauche plus haut : air rusé)
-    sc = p["sourcil"]
-    for cote, haut in ((-1, 6), (1, 0)):
-        bx = cote * 24 + p["regard"] * 6
-        trait(c, [(bx - 15, -572 - haut - sc * 8), (bx, -580 - haut - sc * 10), (bx + 15, -574 - haut * 0.4 - sc * 8)],
-              ENCRE, 6)
-    # yeux en amande
-    for cote in (-1, 1):
-        ex, ey = cote * 24 + p["regard"] * 8, -556
-        if cote == 1 and p["clin"] > 0.5:
-            courbe(c, (ex - 12, ey), (ex - 4, ey + 7), (ex + 4, ey + 7), (ex + 12, ey), ENCRE, 6)
-        else:
-            ellipse(c, ex, ey, 12, 8 * (1 - 0.6 * p["clin"] * (cote == 1)), "#FFFFFF", ep=4)
-            ellipse(c, ex + p["regard"] * 4, ey, 6, 6 * (1 - 0.6 * p["clin"] * (cote == 1)), "#1A1424", contour=False)
-            ellipse(c, ex + p["regard"] * 4 + 2, ey - 2, 2, 2, "#FFFFFF", contour=False)
-    # nez long
-    poly(c, [(2, -552), (18, -514), (-1, -510)], "#DDAE89", ep=4)
-    # moustache fine bouclée
-    for cote in (-1, 1):
-        courbe(c, (0, -500), (cote * 18, -506), (cote * 36, -500), (cote * 42, -510), "#1E1520", 7)
-        ellipse(c, cote * 44, -514, 4, 4, None, ep=4)
-    # sourire en coin
-    sr = p["sourire"]
-    courbe(c, (-14, -482), (-4, -478 + 4 * sr), (8, -478 + 2 * sr), (18, -488 - 8 * sr), ENCRE, 5)
-    # cicatrice (joue gauche du personnage = côté droit de l'image)
-    trait(c, [(36, -530), (47, -503)], "#A55E55", 4)
-    for k in range(3):
-        yy = -526 + k * 9
-        xx = 37.5 + k * 4
-        trait(c, [(xx - 5, yy + 2), (xx + 5, yy - 2)], "#A55E55", 2.5)
-
-    # --- haut-de-forme (se soulève et bascule)
-    lev = p["chapeau"]
-    c.save()
-    c.translate(10, -618 - 64 * lev)
-    c.rotate(-0.08 - 0.35 * lev)
-    ellipse(c, 0, 0, 90, 15, CHAPEAU, ep=6)
-    poly(c, [(-58, -4), (-62, -128), (62, -128), (58, -4)],
-         degrade_lin(-60, 0, 60, 0, [(0, "#0F0C14"), (0.7, "#2B2433"), (1, "#3C3346")]), ep=6)
-    poly(c, [(-59, -6), (-60, -30), (60, -30), (59, -6)], "#7B3F82", ep=5)
-    ellipse(c, 0, -128, 62, 11, "#2B2433", ep=6)
-    trait(c, [(34, -40), (36, -116)], "#5A5066", 6, alpha=0.8)
-    c.restore()
-    c.restore()  # fin tête
-
-    # --- bras avant (droite de l'image)
-    ep_d = (70, -418)
-    coude, main = ik(ep_d, p["main_d"], 130, 122, pli=-1)
-    membre(c, [ep_d, coude, main], PRUNE, 34)
-    if p["doigt_d"]:
-        ang = math.atan2(main[1] - coude[1], main[0] - coude[0])
-        bout = (main[0] + 34 * math.cos(ang), main[1] + 34 * math.sin(ang))
-        membre(c, [main, bout], GANT, 11, 4)
-    ellipse(c, main[0], main[1], 22, 22, GANT, ep=5)
-    c.restore()
-
-
-# ============================================================================== POISSON
-POISSON_DEFAUT = dict(sourcils=0.0, bouche=0.0, regard=0.0, main_d=(150, -150), main_g=(-150, -150),
-                      tete=0.0, rebond=0.0)
-
-
-def poisson(c, x, y, s, **pose):
-    p = dict(POISSON_DEFAUT, **pose)
+    p = dict(LUSTIG, **pose)
     c.save()
     c.translate(x, y - p["rebond"])
     c.scale(s, s)
-    # jambes et bottes
-    for cote in (-1, 1):
-        membre(c, [(cote * 48, -86), (cote * 52, -10)], "#3B3A44", 44)
-        ellipse(c, cote * 60, -6, 42, 18, "#3A2418", ep=6)
-    # bras arrière
-    coude, main = ik((-128, -312), p["main_g"], 95, 90, pli=1)
-    membre(c, [(-128, -312), coude, main], OCRE_OMBRE, 46)
-    ellipse(c, main[0], main[1], 27, 25, PEAU_P, ep=5)
-    # corps en enclume
-    c.move_to(-150, -336)
-    c.line_to(150, -336)
-    c.curve_to(150, -250, 126, -150, 112, -74)
-    c.line_to(-112, -74)
-    c.curve_to(-126, -150, -150, -250, -150, -336)
-    c.close_path()
-    remplir_tracer(c, degrade_lin(-150, 0, 150, 0, [(0, OCRE_OMBRE), (0.5, OCRE), (1, OCRE_CLAIR)]))
-    poly(c, [(-34, -336), (0, -244), (34, -336)], "#F1E9DA", ep=5)
-    for cote in (-1, 1):  # bretelles visibles dans l'encolure
-        trait(c, [(cote * 22, -336), (cote * 8, -262)], "#3B2A22", 6)
-    for by in (-214, -166, -118):
-        ellipse(c, 0, by, 7, 7, "#3B2A22", ep=3)
-    courbe(c, (8, -200), (40, -186), (64, -194), (82, -214), "#E3B341", 4)  # chaîne de montre
-    # tête carrée-arrondie
+    c.rotate(p["incl"])
+    jambes(c, 26, p["marche"])
+    y_haut, y_bas = -JAMBE - CORPS_H, -JAMBE + 6
+    epaule = (48, y_haut + 40)
+    # bras arrière (derrière le corps)
+    membre_trait(c, (-epaule[0], epaule[1]), p["main_g"], 7.5, -0.12)
+    ellipse(c, *p["main_g"], 10, 10, GANT, ep=4)
+    # manteau : haricot prune avec lumière latérale
+    lx = p["lumiere"][0]
+    corps_haricot(c, 150, 104, y_bas, y_haut,
+                  degrade_lin(-80, 0, 80, 0, [(0, PRUNE_OMBRE if lx > 0 else PRUNE_CLAIR), (0.5, PRUNE),
+                                              (1, PRUNE_CLAIR if lx > 0 else PRUNE_OMBRE)]))
+    # plastron blanc, cravate, revers en traits, boutons
+    poly(c, [(-20, y_haut + 2), (0, y_haut + 62), (20, y_haut + 2)], "#F2EBDD", ep=4.5)
+    poly(c, [(-6, y_haut + 10), (6, y_haut + 10), (4, y_haut + 52), (0, y_haut + 60), (-4, y_haut + 52)], "#2A1530",
+         ep=3.5)
+    trait(c, [(-30, y_haut + 4), (0, y_haut + 72), (30, y_haut + 4)], ENCRE, 4.5)
+    trait(c, [(0, y_haut + 72), (0, y_bas - 4)], ENCRE, 4)
+    for k in range(3):
+        ellipse(c, -11, y_haut + 92 + k * 28, 4.5, 4.5, "#E3B341", ep=2.5)
+    # tête (pivote autour de la base)
+    cx, cy = 0, y_haut - R_TETE + COU
     c.save()
-    c.translate(0, -340)
+    c.translate(0, y_haut + 10)
     c.rotate(p["tete"])
-    c.translate(0, 340)
-    rrect(c, -98, -510, 196, 170, 72, degrade_rad(30, -460, 150, [(0, "#F7CDAA"), (0.65, PEAU_P), (1, PEAU_P_OMBRE)]))
-    halo(c, -56, -418, 30, "#E46F5A", 0.45)
-    halo(c, 56, -418, 30, "#E46F5A", 0.45)
-    sc = p["sourcils"]
+    c.translate(0, -(y_haut + 10))
+    tete_ronde(c, cx, cy, R_TETE, p["lumiere"], p["rim"], p["force_rim"])
+    r = R_TETE
+    yeux(c, cx, cy, r, p["yeux"], p["regard"])
+    sourcils(c, cx, cy, r, p["sourcil_g"], p["sourcil_d"])
+    # moustache fine bouclée
     for cote in (-1, 1):
-        ex = cote * 38 + p["regard"] * 8
-        ellipse(c, ex, -452 - sc * 4, 7, 8 + sc * 4, "#1A1424", contour=False)
-        c.save()
-        c.translate(ex, -474 - sc * 8)
-        c.rotate(cote * (0.18 - sc * 0.35))
-        rrect(c, -22, -6, 44, 12, 6, "#3B2A22", ep=0.1)
-        c.restore()
-    ellipse(c, 0, -420, 27, 23, "#D9876C")
-    # moustache de morse
-    c.move_to(-12, -404)
-    c.curve_to(-60, -410, -92, -392, -86, -352)
-    c.curve_to(-64, -372, -36, -378, 0, -380)
-    c.curve_to(36, -378, 64, -372, 86, -352)
-    c.curve_to(92, -392, 60, -410, 12, -404)
-    c.close_path()
-    remplir_tracer(c, MOUSTACHE_P)
-    if p["bouche"] > 0.05:
-        ellipse(c, 0, -364, 12 * p["bouche"] + 4, 14 * p["bouche"] + 3, "#5A1E22", ep=4)
-    # chapeau melon
-    ellipse(c, 0, -502, 122, 18, MELON, ep=6)
-    c.move_to(-86, -506)
-    c.curve_to(-86, -590, 86, -590, 86, -506)
-    c.close_path()
-    remplir_tracer(c, degrade_lin(-86, 0, 86, 0, [(0, "#1F1714"), (0.7, MELON), (1, "#5B463C")]))
-    trait(c, [(-84, -516), (84, -516)], "#14100E", 9)
-    courbe(c, (30, -570), (48, -560), (60, -545), (64, -525), "#7A6458", 6)
+        courbe(c, (cx + cote * 0.02 * r, cy + 0.30 * r), (cx + cote * 0.10 * r, cy + 0.26 * r),
+               (cx + cote * 0.18 * r, cy + 0.28 * r), (cx + cote * 0.22 * r, cy + 0.23 * r), "#24162A", 0.045 * r)
+        c.arc(cx + cote * 0.225 * r, cy + 0.205 * r, 0.022 * r, 0, 2 * math.pi)
+        remplir_tracer(c, None, ep=0.022 * r)
+    bouche(c, cx + 0.02 * r, cy + 0.42 * r, r, p["bouche"], p["ouverture"], coin=1.0)
+    # cicatrice sur la joue gauche du personnage (côté droit de l'image)
+    trait(c, [(cx + 0.52 * r, cy - 0.02 * r), (cx + 0.62 * r, cy + 0.24 * r)], "#A9575A", 0.028 * r)
+    for k in range(3):
+        u = 0.25 + 0.25 * k
+        px_, py_ = cx + (0.52 + 0.10 * u) * r, cy + (-0.02 + 0.26 * u) * r
+        trait(c, [(px_ - 0.035 * r, py_ + 0.012 * r), (px_ + 0.035 * r, py_ - 0.012 * r)], "#A9575A", 0.02 * r)
+    # haut-de-forme (se soulève et bascule)
+    lev = p["chapeau"]
+    c.save()
+    c.translate(cx + 6, cy - 0.78 * r - 70 * lev)
+    c.rotate(-0.06 - 0.35 * lev)
+    ellipse(c, 0, 0, 0.92 * r, 0.14 * r, "#1A1522", ep=5)
+    poly(c, [(-0.56 * r, -2), (-0.6 * r, -1.05 * r), (0.6 * r, -1.05 * r), (0.56 * r, -2)],
+         degrade_lin(-0.6 * r, 0, 0.6 * r, 0, [(0, "#0E0B14"), (0.75, "#2A2333"), (1, "#433A50")]), ep=5)
+    poly(c, [(-0.57 * r, -4), (-0.58 * r, -0.26 * r), (0.58 * r, -0.26 * r), (0.57 * r, -4)], "#7E3F8E", ep=4)
+    ellipse(c, 0, -1.05 * r, 0.6 * r, 0.1 * r, "#2A2333", ep=5)
+    trait(c, [(0.36 * r, -0.34 * r), (0.38 * r, -0.95 * r)], "#6A6078", 5, alpha=0.7)
+    c.restore()
     c.restore()
     # bras avant
-    coude, main = ik((128, -312), p["main_d"], 95, 90, pli=-1)
-    membre(c, [(128, -312), coude, main], OCRE, 46)
-    ellipse(c, main[0], main[1], 27, 25, PEAU_P, ep=5)
+    membre_trait(c, epaule, p["main_d"], 7.5, 0.12)
+    ellipse(c, *p["main_d"], 10, 10, GANT, ep=4)
     c.restore()
 
 
-# ============================================================================== FERRAILLEURS
-def ferrailleur_de_dos(c, x, y, s, teinte="#2A2433", casquette="#3A3140", lumiere="#F2B45A"):
+# ------------------------------------------------------------------ André Poisson
+POISSON = dict(tete=0.0, regard=(-0.2, 0.0), yeux="ouverts", bouche="cache", ouverture=0.0, sourcils_h=0.0,
+               main_d=(118, -88), main_g=(-118, -88), lumiere=(0.6, -0.5), rim="#FFD9A0", force_rim=1.0,
+               rebond=0.0, taille_yeux=1.0)
+
+
+def poisson(c, x, y, s, **pose):
+    p = dict(POISSON, **pose)
+    c.save()
+    c.translate(x, y - p["rebond"])
+    c.scale(s, s)
+    jambes(c, 34, None, "#3A2418", longueur=62)
+    y_haut, y_bas = -62 - 160, -62 + 6
+    membre_trait(c, (-70, y_haut + 40), p["main_g"], 7.5, -0.12)
+    lx = p["lumiere"][0]
+    corps_haricot(c, 210, 150, y_bas, y_haut,
+                  degrade_lin(-110, 0, 110, 0, [(0, OCRE_OMBRE if lx > 0 else OCRE_CLAIR), (0.5, OCRE),
+                                                (1, OCRE_CLAIR if lx > 0 else OCRE_OMBRE)]))
+    poly(c, [(-26, y_haut + 2), (0, y_haut + 52), (26, y_haut + 2)], "#F1E9DA", ep=4.5)
+    for k in range(3):
+        ellipse(c, 0, y_haut + 74 + k * 26, 5, 5, "#3B2A22", ep=2.5)
+    courbe(c, (6, y_haut + 96), (34, y_haut + 108), (56, y_haut + 102), (70, y_haut + 86), "#E3B341", 4)
+    r = R_TETE + 4
+    cx, cy = 0, y_haut - r + COU
+    c.save()
+    c.translate(0, y_haut + 10)
+    c.rotate(p["tete"])
+    c.translate(0, -(y_haut + 10))
+    tete_ronde(c, cx, cy, r, p["lumiere"], p["rim"], p["force_rim"])
+    halo(c, cx - 0.5 * r, cy + 0.22 * r, 0.24 * r, "#EE6C5A", 0.5)   # joues rouges
+    halo(c, cx + 0.5 * r, cy + 0.22 * r, 0.24 * r, "#EE6C5A", 0.5)
+    yeux(c, cx, cy - 0.02 * r, r, p["yeux"], p["regard"], ecart=0.3, taille=p["taille_yeux"])
+    h = p["sourcils_h"]
+    for cote in (-1, 1):   # sourcils épais, broussailleux
+        bx = cx + cote * 0.3 * r
+        by = cy - 0.27 * r - h * 0.14 * r
+        c.save()
+        c.translate(bx, by)
+        c.rotate(cote * (0.12 - 0.3 * h))
+        rrect(c, -0.13 * r, -0.035 * r, 0.26 * r, 0.07 * r, 0.035 * r, "#4A3326", contour=False)
+        c.restore()
+    if p["bouche"] != "cache":
+        bouche(c, cx, cy + 0.50 * r, r, p["bouche"], p["ouverture"])
+    lev = -0.05 * r if p["bouche"] == "ouverte" else 0.0      # la moustache se soulève quand il rit
+    c.save()
+    c.translate(0, lev)
+    # moustache de morse (cache la bouche au repos)
+    c.move_to(cx - 0.06 * r, cy + 0.20 * r)
+    c.curve_to(cx - 0.36 * r, cy + 0.14 * r, cx - 0.50 * r, cy + 0.30 * r, cx - 0.44 * r, cy + 0.50 * r)
+    c.curve_to(cx - 0.30 * r, cy + 0.38 * r, cx - 0.16 * r, cy + 0.36 * r, cx, cy + 0.36 * r)
+    c.curve_to(cx + 0.16 * r, cy + 0.36 * r, cx + 0.30 * r, cy + 0.38 * r, cx + 0.44 * r, cy + 0.50 * r)
+    c.curve_to(cx + 0.50 * r, cy + 0.30 * r, cx + 0.36 * r, cy + 0.14 * r, cx + 0.06 * r, cy + 0.20 * r)
+    c.close_path()
+    remplir_tracer(c, "#6A4530", ep=0.035 * r)
+    c.restore()
+    # chapeau melon
+    ellipse(c, cx, cy - 0.66 * r, 1.0 * r, 0.15 * r, "#2B201B", ep=5)
+    c.move_to(cx - 0.68 * r, cy - 0.68 * r)
+    c.curve_to(cx - 0.7 * r, cy - 1.42 * r, cx + 0.7 * r, cy - 1.42 * r, cx + 0.68 * r, cy - 0.68 * r)
+    c.close_path()
+    remplir_tracer(c, degrade_lin(cx - 0.7 * r, 0, cx + 0.7 * r, 0, [(0, "#1C1512"), (0.7, "#33261F"), (1, "#5E4A3F")]),
+                   ep=5)
+    trait(c, [(cx - 0.66 * r, cy - 0.78 * r), (cx + 0.66 * r, cy - 0.78 * r)], "#120E0C", 0.08 * r)
+    courbe(c, (cx + 0.22 * r, cy - 1.2 * r), (cx + 0.38 * r, cy - 1.14 * r), (cx + 0.5 * r, cy - 1.0 * r),
+           (cx + 0.54 * r, cy - 0.86 * r), "#8A7466", 5)
+    c.restore()
+    membre_trait(c, (70, y_haut + 40), p["main_d"], 7.5, 0.12)
+    c.restore()
+
+
+# ------------------------------------------------------------------ figurants de dos
+def ferrailleur_de_dos(c, x, y, s, veste="#2A2433", casquette="#3A3140", lumiere="#F2B45A"):
     c.save()
     c.translate(x, y)
     c.scale(s, s)
-    c.move_to(-170, 0)
-    c.curve_to(-160, -120, -110, -170, 0, -175)
-    c.curve_to(110, -170, 160, -120, 170, 0)
+    corps_haricot(c, 190, 130, 0, -170, veste)
+    r = 92
+    cy = -170 - r + COU
+    c.arc(0, cy, r, 0, 2 * math.pi)
+    remplir_tracer(c, "#4A3A30")
+    c.move_to(-r * 0.98, cy - 0.1 * r)
+    c.curve_to(-r, cy - 1.1 * r, r, cy - 1.1 * r, r * 0.98, cy - 0.1 * r)
     c.close_path()
-    remplir_tracer(c, teinte)
-    ellipse(c, 0, -230, 72, 78, "#3A2E2A")
-    c.move_to(-78, -250)
-    c.curve_to(-70, -320, 70, -320, 78, -250)
-    c.close_path()
-    remplir_tracer(c, casquette)
-    # liseré de lumière (contre-jour)
-    c.set_line_width(5)
-    r = int(lumiere[1:3], 16) / 255, int(lumiere[3:5], 16) / 255, int(lumiere[5:7], 16) / 255
-    c.set_source_rgba(*r, 0.7)
-    c.arc(0, -230, 70, -2.6, -0.6)
+    remplir_tracer(c, casquette, ep=5)
+    rr, gg, bb, _ = rgb(lumiere)
+    c.set_source_rgba(rr, gg, bb, 0.75)
+    c.set_line_width(6)
+    c.arc(0, cy, r - 5, -2.7, -0.45)
     c.stroke()
     c.restore()
 
 
-# ============================================================================== TOUR EIFFEL
+# ------------------------------------------------------------------ la tour Eiffel
 def chemin_tour(c, x, y, h):
     w0 = 0.24 * h
     c.move_to(x - w0, y)
@@ -282,11 +354,10 @@ def tour_eiffel(c, x, y, h, corps="#3E2C24", treillis="#C98B45", lumieres=True, 
     chemin_tour(c, x, y, h)
     remplir_tracer(c, degrade_lin(x - 0.24 * h, 0, x + 0.24 * h, 0, [(0, "#24180F"), (0.5, corps), (1, "#5C4030")]),
                    contour=False)
-    # treillis : croisillons découpés dans la silhouette
     c.save()
     chemin_tour(c, x, y, h)
     c.clip()
-    r, g, b = (int(treillis[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    r, g, b, _ = rgb(treillis)
     c.set_source_rgba(r, g, b, alpha_treillis)
     c.set_line_width(max(1.2, h * 0.004))
     pas = h * 0.035
@@ -301,7 +372,6 @@ def tour_eiffel(c, x, y, h, corps="#3E2C24", treillis="#C98B45", lumieres=True, 
     c.restore()
     chemin_tour(c, x, y, h)
     remplir_tracer(c, None, ep=ep)
-    # plateformes
     rrect(c, x - 0.19 * h, y - 0.205 * h, 0.38 * h, 0.028 * h, 3, "#2C1F18", ep=ep * 0.8)
     rrect(c, x - 0.105 * h, y - 0.395 * h, 0.21 * h, 0.022 * h, 3, "#2C1F18", ep=ep * 0.8)
     rrect(c, x - 0.03 * h, y - 0.905 * h, 0.06 * h, 0.03 * h, 3, "#2C1F18", ep=ep * 0.7)

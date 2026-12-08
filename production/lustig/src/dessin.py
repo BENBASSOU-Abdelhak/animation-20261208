@@ -325,3 +325,125 @@ def pluie(c, t, graine, n=260, couleur="#9FB3D9", alpha=0.35, vitesse=1900, angl
         c.line_to(x + lg[i] * angle, y + lg[i])
         c.set_source_rgba(r, g, b, alpha * (0.5 + 0.5 * ph[i]))
         c.stroke()
+
+
+# ================================================================== rendu en calques (profondeur de champ)
+POLICE_ETIQ = "Kalam"   # capitales manuscrites penchées, comme les étiquettes de la vidéo analysée
+
+
+class Calques:
+    """Quatre calques par image : décor (flouté), personnages (nets), premier plan (flouté), habillage (net)."""
+
+    def __init__(self):
+        self.s_fond = cairo.ImageSurface(cairo.FORMAT_RGB24, L, H)
+        self.s_perso = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
+        self.s_premier = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
+        self.s_hud = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
+        self.fond, self.perso, self.premier, self.hud = (cairo.Context(s) for s in
+                                                          (self.s_fond, self.s_perso, self.s_premier, self.s_hud))
+        for c in (self.fond, self.perso, self.premier, self.hud):
+            c.set_antialias(cairo.ANTIALIAS_BEST)
+
+    def tous(self):
+        return (self.fond, self.perso, self.premier)
+
+
+def _lire(surface, alpha):
+    surface.flush()
+    buf = np.ndarray((H, L, 4), np.uint8, surface.get_data())
+    rgb_ = buf[..., [2, 1, 0]].astype(np.float32) / 255.0   # BGRA -> RGB (prémultiplié)
+    if not alpha:
+        return rgb_, None
+    return rgb_, buf[..., 3:4].astype(np.float32) / 255.0
+
+
+def _flou(img, rayon):
+    """Flou gaussien rapide (à mi-résolution) d'un tableau float RGB(A) ∈ [0, 1]."""
+    if rayon <= 0.5:
+        return img
+    canaux = img.shape[2]
+    out = np.empty_like(img)
+    for k in range(0, canaux, 3):
+        bloc = img[..., k:k + 3]
+        n = bloc.shape[2]
+        if n < 3:
+            bloc = np.concatenate([bloc] + [bloc[..., :1]] * (3 - n), axis=2)
+        im = Image.fromarray((np.clip(bloc, 0, 1) * 255).astype(np.uint8)).resize((L // 2, H // 2), Image.BILINEAR)
+        im = im.filter(ImageFilter.GaussianBlur(rayon / 2)).resize((L, H), Image.BILINEAR)
+        out[..., k:k + n] = (np.asarray(im, np.float32) / 255)[..., :n]
+    return out
+
+
+class PostCalques(Post):
+    def composer(self, cal, indice, flou_fond=0.0, flou_premier=0.0, halo_supp=1.0, flou_perso=0.0):
+        fond, _ = _lire(cal.s_fond, False)
+        perso, a_p = _lire(cal.s_perso, True)
+        prem, a_pr = _lire(cal.s_premier, True)
+        hud, a_h = _lire(cal.s_hud, True)
+        fond = _flou(fond, flou_fond)
+        if flou_perso > 0.5:
+            z = _flou(np.concatenate([perso, a_p, a_p, a_p], 2), flou_perso)
+            perso, a_p = z[..., :3], z[..., 3:4]
+        img = perso + fond * (1 - a_p)
+        if a_pr.max() > 0:
+            if flou_premier > 0.5:
+                z = _flou(np.concatenate([prem, a_pr, a_pr, a_pr], 2), flou_premier)
+                prem, a_pr = z[..., :3], z[..., 3:4]
+            img = prem + img * (1 - a_pr)
+        # halo lumineux (bloom) sur les zones claires
+        lum = img.max(axis=2, keepdims=True)
+        # les personnages ne « brillent » presque pas : seules les sources de lumière du décor font du halo
+        brillant = np.clip((lum - self.seuil) / (1 - self.seuil), 0, 1) * img * (1 - 0.85 * a_p)
+        petit = Image.fromarray((np.clip(brillant, 0, 1) * 255).astype(np.uint8)).resize((L // 4, H // 4),
+                                                                                           Image.BILINEAR)
+        f1 = np.asarray(petit.filter(ImageFilter.GaussianBlur(6)).resize((L, H), Image.BILINEAR), np.float32) / 255
+        f2 = np.asarray(petit.filter(ImageFilter.GaussianBlur(22)).resize((L, H), Image.BILINEAR), np.float32) / 255
+        img = img + self.force_halo * halo_supp * (0.6 * f1 + 0.9 * f2)
+        img = img * self.vig
+        if a_h.max() > 0:
+            img = hud + img * (1 - a_h)
+        rng = np.random.default_rng(indice)
+        img = img + rng.normal(0, self.grain / 255, (H // 2, L // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32)
+        return (np.clip(img, 0, 1) * 255).astype(np.uint8)
+
+
+# ================================================================== habillage façon vidéo analysée
+def cartouche_tape(c, t, t0, s, x, y, taille=40, accent="#7FB24A", fond=(0.07, 0.07, 0.09, 0.82),
+                   vitesse=24.0, sous_titre=None, taille_st=30, couleur_st="#CFC6B0"):
+    """Cartouche sombre à fin liseré clair et barre d'accent : la boîte s'ouvre d'un coup sec,
+    puis le texte se tape lettre par lettre (≈ 24 lettres/s, comme dans la vidéo analysée)."""
+    if t < t0:
+        return
+    k = claque(t, t0, 0.12, 1.6)
+    w = largeur_texte(c, s, taille, POLICE_ETIQ, gras=True) + 46
+    if sous_titre:
+        w = max(w, largeur_texte(c, sous_titre, taille_st, POLICE_ETIQ) + 46)
+    h = taille * 1.45 + (taille_st * 1.25 if sous_titre else 0)
+    c.save()
+    c.translate(x, y)
+    ww = w * clamp(k, 0, 1.08)
+    rrect(c, 0, 0, ww, h, 7, fond, contour=False)
+    c.set_line_width(2)
+    c.set_source_rgba(0.85, 0.83, 0.78, 0.55)
+    rrect(c, 0, 0, ww, h, 7, None, contour=False)
+    c.new_path()
+    c.rectangle(1, 1, ww - 2, h - 2)
+    c.set_line_width(1.6)
+    c.stroke()
+    c.rectangle(0, 0, 7, h)
+    source(c, accent)
+    c.fill()
+    n = int((t - t0 - 0.12) * vitesse)
+    if n > 0:
+        texte(c, s[:n], 24, taille * 1.08, taille, police=POLICE_ETIQ, gras=True, couleur="#F5F1E6", ancre="gauche")
+    if sous_titre:
+        n2 = int((t - t0 - 0.12 - len(s) / vitesse) * vitesse)
+        if n2 > 0:
+            texte(c, sous_titre[:n2], 25, taille * 1.08 + taille_st * 1.2, taille_st, police=POLICE_ETIQ,
+                  couleur=couleur_st, ancre="gauche")
+    c.restore()
+
+
+def oeil_clignant(t, temps_clins, duree=0.1):
+    """Vrai si un clignement est en cours (2 à 3 images, comme dans la vidéo analysée)."""
+    return any(tc <= t < tc + duree for tc in temps_clins)

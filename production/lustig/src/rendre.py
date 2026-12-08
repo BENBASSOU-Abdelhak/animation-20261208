@@ -19,7 +19,7 @@ DOSSIER = ICI / "rendu" / "plans"
 
 
 def rendre_plan(plan):
-    from dessin import Post, nouvelle_image
+    from dessin import Calques, PostCalques
     from plans import FONCTIONS
     nom, debut, fin = plan
     i0, i1 = round(debut * IPS), round(fin * IPS)
@@ -29,17 +29,22 @@ def rendre_plan(plan):
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{LARGEUR}x{HAUTEUR}",
          "-r", str(IPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
          "-r", str(IPS), str(sortie)], stdin=subprocess.PIPE)
-    post = Post()
+    post = PostCalques()
     t0 = time.time()
     for i in range(i0, i1):
-        t = i / IPS
-        surf, c = nouvelle_image()
-        halo = FONCTIONS[nom](c, t)
-        surf.flush()
-        ff.stdin.write(post(surf, i, halo).tobytes())
+        ff.stdin.write(image(FONCTIONS[nom], i, post).tobytes())
     ff.stdin.close()
     ff.wait()
     return nom, i1 - i0, time.time() - t0
+
+
+def image(fonction, i, post):
+    """Rend l'image n° i : la fonction du plan dessine ses quatre calques, puis composition et post-traitement."""
+    from dessin import Calques
+    cal = Calques()
+    r = fonction(cal, i / IPS)
+    return post.composer(cal, i, flou_fond=r.get("flou_fond", 0), flou_premier=r.get("flou_premier", 0),
+                         flou_perso=r.get("flou_perso", 0), halo_supp=r.get("halo", 1.0))
 
 
 def assembler():
