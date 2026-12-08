@@ -1,35 +1,40 @@
 {
-  "_description": "Lexique de prononciation personnalisé pour la voix off. Chaque entrée remplace la phonétisation automatique (espeak-ng) par l'API donnée. Les clés sont comparées sans tenir compte de la casse, mot entier.",
-  "Lustig": {
-    "api": "lˈustiɡ",
-    "note": "Nom autrichien : « Loustig », u fermé et g dur, comme en allemand, pas « Lus-tigue » à la française."
+  "_description": "Liste de prononciation personnalisée de la voix off. Avant la synthèse, chaque clé trouvée dans le script (mot entier, casse ignorée) est remplacée par son « ecriture » : la graphie qui fait dire le nom correctement à la voix de synthèse. Les clés servent aussi de liste de contrôle : la reconnaissance vocale doit réentendre chacune d'elles.",
+  "_homophones": {
+    "_note": "Graphies que la reconnaissance vocale peut écrire à la place du script alors que le son est le même. Elles sont ramenées à la forme du script avant le calcul du taux d'erreur, et signalées dans le rapport.",
+    "haute forme": "haut de forme",
+    "à": "a"
   },
-  "Victor": {
-    "api": "viktˈɔʁ",
-    "note": "Prénom à la française."
+  "Lustig": {
+    "ecriture": "Loustig",
+    "note": "Nom autrichien : « Lous-tig », ou fermé et g dur, comme en allemand. Écrit tel quel, une voix française dit « Lus-tig » avec un u."
+  },
+  "1925": {
+    "ecriture": "mille neuf cent vingt-cinq",
+    "note": "Millésime écrit en toutes lettres : jamais « dix-neuf cent » ni chiffre par chiffre."
   },
   "Crillon": {
-    "api": "kʁˈi jˈɔ̃",
-    "note": "Hôtel de Crillon : « Cri-yon », ll mouillé. Écrit en deux syllabes accentuées : la forme liée « kʁijˈɔ̃ » était entendue « Crayon » 4 fois sur 4 par la reconnaissance vocale, celle-ci est entendue « Crillon » 3 fois sur 4 (la sélection de prises fait le reste)."
+    "ecriture": "Crillon",
+    "note": "Hôtel de Crillon : « Cri-yon », ll mouillé. La voix retenue le dit juste sans réécriture (Whisper large-v3 réentend « Crillon ») ; la graphie de secours « Criyon » a été essayée et n'apporte rien."
+  },
+  "haut-de-forme": {
+    "ecriture": "haut-de-forme",
+    "note": "Se dit « od-forme » : le e tombe et le d s'assourdit devant le f, si bien que « haut-de-forme » et « haute forme » sont homophones. Whisper écrit « haute forme » ; le script dit « en chapeau haut-de-forme » pour lever le doute à l'oreille."
   },
   "Eiffel": {
-    "api": "ɛfˈɛl",
-    "note": "« É-fel », pas « Aï-fel » à l'anglaise."
+    "ecriture": "Eiffel",
+    "note": "« È-fel », à la française ; en secours : « Èfel »."
   },
   "Poisson": {
-    "api": "pwasˈɔ̃",
+    "ecriture": "Poisson",
     "note": "André Poisson, ferrailleur : comme le mot « poisson »."
   },
   "André": {
-    "api": "ɑ̃dʁˈe",
+    "ecriture": "André",
     "note": "Prénom."
   },
-  "1925": {
-    "api": "mil nœf sɑ̃ vɛ̃t sˈɛ̃k",
-    "note": "Millésime lu « mille neuf cent vingt-cinq », avec le t de vingt prononcé."
-  },
-  "haut-de-forme": {
-    "api": "ˈo dœ fˈɔʁm",
-    "note": "Chapeau : « o-de-forme », e bien audible ; sans lui, on entendait « haute forme »."
+  "Victor": {
+    "ecriture": "Victor",
+    "note": "Prénom à la française, r final prononcé."
   }
 }

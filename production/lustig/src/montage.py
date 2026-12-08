@@ -9,7 +9,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent.parent
 IPS = 30                 # images par seconde
 LARGEUR, HAUTEUR = 1920, 1080
-DUREE = 21.0             # durée totale de l'échantillon (s)
+DUREE = 22.4             # durée totale de l'échantillon (s)
 
 _timing = json.loads((ICI / "audio" / "voix_off_timing.json").read_text(encoding="utf-8"))
 _verif = json.loads((ICI / "audio" / "verification_voix.json").read_text(encoding="utf-8"))
@@ -30,7 +30,7 @@ def mot(texte, apres=0.0):
 _c1 = R["v2"]["debut"] - 0.25
 _c2 = R["v3"]["debut"] - 0.14
 _c3 = R["v4"]["debut"] - 0.12
-_c4 = mot("poisson", R["v4"]["debut"]) + 0.62
+_c4 = mot("signe", R["v4"]["debut"]) - 0.30
 _c5 = R["v5"]["debut"] - 0.12
 _c6 = R["v6"]["debut"] - 0.20
 
@@ -53,7 +53,7 @@ PLANS = [
 # --- Événements (en secondes, temps absolu) ------------------------------------------
 EV = {
     "etiquette_paris": 0.45,
-    "etiquette_crillon": mot("crillon"),
+    "etiquette_crillon": mot("hôtel"),
     "lustig_pointe": mot("vend", R["v2"]["debut"]) - 0.08,
     "pancarte_tombe": mot("tour", R["v2"]["debut"]),
     "maquette_apparait": R["v3"]["debut"] - 0.05,

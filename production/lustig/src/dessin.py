@@ -1,4 +1,4 @@
-"""Moteur de dessin : primitives à contour épais, lumière, post-traitement, courbes d'animation.
+"""Moteur de dessin : primitives à plat et à contour fin, texte, courbes d'animation, habillage.
 
 Tout est vectoriel (pycairo), image par image. Convention : 1920 × 1080, origine en haut à gauche.
 """
@@ -10,7 +10,7 @@ from PIL import Image, ImageFilter
 
 L, H = 1920, 1080
 ENCRE = "#140F1C"          # couleur de tous les contours
-EP = 7.0                   # épaisseur standard des contours (px)
+EP = 4.5                   # épaisseur standard des contours (px) : trait fin, comme dans le style étudié
 
 
 # ------------------------------------------------------------------ couleurs
@@ -231,80 +231,12 @@ def ressort(t, t0, freq=5.0, amort=6.0):
     return math.exp(-amort * d) * math.sin(2 * math.pi * freq * d)
 
 
-# ------------------------------------------------------------------ post-traitement
-class Post:
-    """Halo lumineux (bloom), vignettage et grain, appliqués à chaque image."""
-
-    def __init__(self, force_halo=0.55, seuil=0.62, vignette=0.42, grain=3.0):
-        self.force_halo, self.seuil, self.grain = force_halo, seuil, grain
-        yy, xx = np.mgrid[0:H, 0:L].astype(np.float32)
-        d = np.sqrt(((xx - L / 2) / (L / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / math.sqrt(2)
-        self.vig = (1 - vignette * np.clip(d - 0.25, 0, 1) ** 1.6 * 1.6).astype(np.float32)[..., None]
-
-    def __call__(self, surface, indice, halo_supp=1.0):
-        buf = np.ndarray((H, L, 4), np.uint8, surface.get_data())
-        img = buf[..., [2, 1, 0]].astype(np.float32) / 255.0      # BGRA -> RGB
-        lum = img.max(axis=2, keepdims=True)
-        brillant = np.clip((lum - self.seuil) / (1 - self.seuil), 0, 1) * img
-        petit = Image.fromarray((brillant * 255).astype(np.uint8)).resize((L // 4, H // 4), Image.BILINEAR)
-        flou1 = np.asarray(petit.filter(ImageFilter.GaussianBlur(6)).resize((L, H), Image.BILINEAR), np.float32) / 255
-        flou2 = np.asarray(petit.filter(ImageFilter.GaussianBlur(22)).resize((L, H), Image.BILINEAR), np.float32) / 255
-        img = img + self.force_halo * halo_supp * (0.6 * flou1 + 0.9 * flou2)
-        img = img * self.vig
-        rng = np.random.default_rng(indice)
-        img = img + rng.normal(0, self.grain / 255, (H // 2, L // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32)
-        return (np.clip(img, 0, 1) * 255).astype(np.uint8)
-
-
-def nouvelle_image():
-    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, L, H)
-    c = cairo.Context(surf)
-    c.set_antialias(cairo.ANTIALIAS_BEST)
-    return surf, c
-
-
 def camera(c, zoom=1.0, cx=L / 2, cy=H / 2, dx=0.0, dy=0.0, rot=0.0):
     """Applique un cadrage : zoom autour de (cx, cy), décalage, rotation légère."""
     c.translate(L / 2 + dx, H / 2 + dy)
     c.rotate(rot)
     c.scale(zoom, zoom)
     c.translate(-cx, -cy)
-
-
-# ------------------------------------------------------------------ habillage
-def etiquette(c, t, t0, s, x=70, y=H - 120, accent="#E3B341", taille=46):
-    """Étiquette de lieu ou de date, bas gauche : cartouche sombre + barre d'accent, entrée qui claque."""
-    k = claque(t, t0, 0.2)
-    if k <= 0:
-        return
-    w = largeur_texte(c, s, taille) + 60
-    c.save()
-    c.translate(x, y)
-    c.scale(1, clamp(k, 0, 1.3))
-    rrect(c, 0, -34, w * min(1, k), 70, 10, "#0E0B16", ep=5)
-    c.rectangle(0, -34, 14, 70)
-    source(c, accent)
-    c.fill()
-    if k > 0.5:
-        texte(c, s, 34, 18, taille, couleur="#F4EEDC", ancre="gauche", espacement=2, alpha=clamp((k - 0.5) * 3))
-    c.restore()
-
-
-def bandeau(c, t, t0, nom, fonction, x=90, y=H - 170, accent="#E3B341"):
-    """Bandeau nominatif : nom en capitales + fonction, barre verticale d'accent."""
-    k = claque(t, t0, 0.22)
-    if k <= 0:
-        return
-    w = max(largeur_texte(c, nom, 64), largeur_texte(c, fonction, 40)) + 80
-    c.save()
-    c.translate(x - (1 - min(k, 1)) * 60, y)
-    rrect(c, 0, -60, w, 128, 12, (0.055, 0.043, 0.086, 0.92), ep=5)
-    c.rectangle(0, -60, 16, 128)
-    source(c, accent)
-    c.fill()
-    texte(c, nom, 40, 0, 64, couleur="#FFFFFF", ancre="gauche", espacement=2, alpha=clamp(k))
-    texte(c, fonction, 42, 48, 40, couleur=accent, ancre="gauche", espacement=1.5, alpha=clamp(k))
-    c.restore()
 
 
 def pluie(c, t, graine, n=260, couleur="#9FB3D9", alpha=0.35, vitesse=1900, angle=0.22, zone=(0, 0, L, H)):
@@ -327,84 +259,7 @@ def pluie(c, t, graine, n=260, couleur="#9FB3D9", alpha=0.35, vitesse=1900, angl
         c.stroke()
 
 
-# ================================================================== rendu en calques (profondeur de champ)
-POLICE_ETIQ = "Kalam"   # capitales manuscrites penchées, comme les étiquettes de la vidéo analysée
-
-
-class Calques:
-    """Quatre calques par image : décor (flouté), personnages (nets), premier plan (flouté), habillage (net)."""
-
-    def __init__(self):
-        self.s_fond = cairo.ImageSurface(cairo.FORMAT_RGB24, L, H)
-        self.s_perso = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
-        self.s_premier = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
-        self.s_hud = cairo.ImageSurface(cairo.FORMAT_ARGB32, L, H)
-        self.fond, self.perso, self.premier, self.hud = (cairo.Context(s) for s in
-                                                          (self.s_fond, self.s_perso, self.s_premier, self.s_hud))
-        for c in (self.fond, self.perso, self.premier, self.hud):
-            c.set_antialias(cairo.ANTIALIAS_BEST)
-
-    def tous(self):
-        return (self.fond, self.perso, self.premier)
-
-
-def _lire(surface, alpha):
-    surface.flush()
-    buf = np.ndarray((H, L, 4), np.uint8, surface.get_data())
-    rgb_ = buf[..., [2, 1, 0]].astype(np.float32) / 255.0   # BGRA -> RGB (prémultiplié)
-    if not alpha:
-        return rgb_, None
-    return rgb_, buf[..., 3:4].astype(np.float32) / 255.0
-
-
-def _flou(img, rayon):
-    """Flou gaussien rapide (à mi-résolution) d'un tableau float RGB(A) ∈ [0, 1]."""
-    if rayon <= 0.5:
-        return img
-    canaux = img.shape[2]
-    out = np.empty_like(img)
-    for k in range(0, canaux, 3):
-        bloc = img[..., k:k + 3]
-        n = bloc.shape[2]
-        if n < 3:
-            bloc = np.concatenate([bloc] + [bloc[..., :1]] * (3 - n), axis=2)
-        im = Image.fromarray((np.clip(bloc, 0, 1) * 255).astype(np.uint8)).resize((L // 2, H // 2), Image.BILINEAR)
-        im = im.filter(ImageFilter.GaussianBlur(rayon / 2)).resize((L, H), Image.BILINEAR)
-        out[..., k:k + n] = (np.asarray(im, np.float32) / 255)[..., :n]
-    return out
-
-
-class PostCalques(Post):
-    def composer(self, cal, indice, flou_fond=0.0, flou_premier=0.0, halo_supp=1.0, flou_perso=0.0):
-        fond, _ = _lire(cal.s_fond, False)
-        perso, a_p = _lire(cal.s_perso, True)
-        prem, a_pr = _lire(cal.s_premier, True)
-        hud, a_h = _lire(cal.s_hud, True)
-        fond = _flou(fond, flou_fond)
-        if flou_perso > 0.5:
-            z = _flou(np.concatenate([perso, a_p, a_p, a_p], 2), flou_perso)
-            perso, a_p = z[..., :3], z[..., 3:4]
-        img = perso + fond * (1 - a_p)
-        if a_pr.max() > 0:
-            if flou_premier > 0.5:
-                z = _flou(np.concatenate([prem, a_pr, a_pr, a_pr], 2), flou_premier)
-                prem, a_pr = z[..., :3], z[..., 3:4]
-            img = prem + img * (1 - a_pr)
-        # halo lumineux (bloom) sur les zones claires
-        lum = img.max(axis=2, keepdims=True)
-        # les personnages ne « brillent » presque pas : seules les sources de lumière du décor font du halo
-        brillant = np.clip((lum - self.seuil) / (1 - self.seuil), 0, 1) * img * (1 - 0.85 * a_p)
-        petit = Image.fromarray((np.clip(brillant, 0, 1) * 255).astype(np.uint8)).resize((L // 4, H // 4),
-                                                                                           Image.BILINEAR)
-        f1 = np.asarray(petit.filter(ImageFilter.GaussianBlur(6)).resize((L, H), Image.BILINEAR), np.float32) / 255
-        f2 = np.asarray(petit.filter(ImageFilter.GaussianBlur(22)).resize((L, H), Image.BILINEAR), np.float32) / 255
-        img = img + self.force_halo * halo_supp * (0.6 * f1 + 0.9 * f2)
-        img = img * self.vig
-        if a_h.max() > 0:
-            img = hud + img * (1 - a_h)
-        rng = np.random.default_rng(indice)
-        img = img + rng.normal(0, self.grain / 255, (H // 2, L // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32)
-        return (np.clip(img, 0, 1) * 255).astype(np.uint8)
+POLICE_ETIQ = "Kalam"   # capitales manuscrites penchées
 
 
 # ================================================================== habillage façon vidéo analysée

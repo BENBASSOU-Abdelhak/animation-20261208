@@ -1,8 +1,11 @@
 {
-  "modele": "faster-whisper medium (int8, CPU)",
+  "modele": "faster-whisper large-v3 (int8, CPU)",
   "langue_detectee": "fr",
-  "texte_script": "Paris, mai 1925. À l'hôtel de Crillon, un homme en haut-de-forme vend la tour Eiffel. Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. Un ferrailleur, André Poisson, signe, et il paie. Un seul problème : la tour n'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel.",
-  "texte_entendu": "Paris. Mai 1925. À l'hôtel de Crillon, un homme en haut de forme vend la Tour Eiffel. Pas une maquette, la vraie. 7300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la Tour n'était pas à vendre. Voici comment Victor Lustig a vendu la Tour Eiffel.",
+  "texte_script": "Paris, mai 1925. À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel. Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. Un ferrailleur, André Poisson, signe, et il paie. Un seul problème : la tour n'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel.",
+  "texte_entendu": "Paris, mai 1925. A l'hôtel de Crillon, un homme en chapeau haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel.",
+  "homophones_acceptes": [
+    "haute forme"
+  ],
   "taux_erreur_mots": 0.0,
   "ecarts": [],
   "noms_du_lexique": [
@@ -12,14 +15,19 @@
       "forme_entendue": "lustig"
     },
     {
-      "nom": "Victor",
+      "nom": "1925",
       "reconnu_tel_quel": true,
-      "forme_entendue": "victor"
+      "forme_entendue": "mille neuf cent vingt cinq"
     },
     {
       "nom": "Crillon",
       "reconnu_tel_quel": true,
       "forme_entendue": "crillon"
+    },
+    {
+      "nom": "haut-de-forme",
+      "reconnu_tel_quel": true,
+      "forme_entendue": "haut de forme"
     },
     {
       "nom": "Eiffel",
@@ -37,340 +45,341 @@
       "forme_entendue": "andre"
     },
     {
-      "nom": "1925",
+      "nom": "Victor",
       "reconnu_tel_quel": true,
-      "forme_entendue": "mille neuf cent vingt cinq"
-    },
-    {
-      "nom": "haut-de-forme",
-      "reconnu_tel_quel": true,
-      "forme_entendue": "haut de forme"
+      "forme_entendue": "victor"
     }
   ],
   "mots_horodates": [
     {
-      "mot": "Paris.",
-      "debut": 0.52,
-      "fin": 1.0,
-      "proba": 0.41
+      "mot": "Paris,",
+      "debut": 0.0,
+      "fin": 0.6,
+      "proba": 0.992
     },
     {
-      "mot": "Mai",
-      "debut": 1.42,
-      "fin": 1.6,
-      "proba": 0.871
+      "mot": "mai",
+      "debut": 0.7,
+      "fin": 1.24,
+      "proba": 0.991
     },
     {
       "mot": "1925.",
-      "debut": 1.6,
-      "fin": 2.76,
-      "proba": 0.993
+      "debut": 1.24,
+      "fin": 2.18,
+      "proba": 0.999
     },
     {
-      "mot": "À",
-      "debut": 3.28,
-      "fin": 3.34,
-      "proba": 0.631
+      "mot": "A",
+      "debut": 2.54,
+      "fin": 3.02,
+      "proba": 0.607
     },
     {
       "mot": "l",
-      "debut": 3.34,
-      "fin": 3.46,
-      "proba": 0.988
+      "debut": 3.02,
+      "fin": 3.14,
+      "proba": 1.0
     },
     {
       "mot": "'hôtel",
-      "debut": 3.46,
-      "fin": 3.68,
-      "proba": 0.961
-    },
-    {
-      "mot": "de",
-      "debut": 3.68,
-      "fin": 3.9,
-      "proba": 0.995
-    },
-    {
-      "mot": "Crillon,",
-      "debut": 3.9,
-      "fin": 4.28,
-      "proba": 0.517
-    },
-    {
-      "mot": "un",
-      "debut": 4.58,
-      "fin": 4.72,
-      "proba": 0.982
-    },
-    {
-      "mot": "homme",
-      "debut": 4.72,
-      "fin": 4.94,
-      "proba": 0.995
-    },
-    {
-      "mot": "en",
-      "debut": 4.94,
-      "fin": 5.28,
-      "proba": 0.952
-    },
-    {
-      "mot": "haut",
-      "debut": 5.28,
-      "fin": 5.4,
-      "proba": 0.463
-    },
-    {
-      "mot": "de",
-      "debut": 5.4,
-      "fin": 5.64,
-      "proba": 0.97
-    },
-    {
-      "mot": "forme",
-      "debut": 5.64,
-      "fin": 5.86,
-      "proba": 0.98
-    },
-    {
-      "mot": "vend",
-      "debut": 5.86,
-      "fin": 6.04,
-      "proba": 0.958
-    },
-    {
-      "mot": "la",
-      "debut": 6.04,
-      "fin": 6.26,
-      "proba": 0.969
-    },
-    {
-      "mot": "Tour",
-      "debut": 6.26,
-      "fin": 6.46,
-      "proba": 0.544
-    },
-    {
-      "mot": "Eiffel.",
-      "debut": 6.46,
-      "fin": 6.92,
-      "proba": 0.995
-    },
-    {
-      "mot": "Pas",
-      "debut": 7.2,
-      "fin": 7.36,
-      "proba": 0.867
-    },
-    {
-      "mot": "une",
-      "debut": 7.36,
-      "fin": 7.6,
-      "proba": 0.992
-    },
-    {
-      "mot": "maquette,",
-      "debut": 7.6,
-      "fin": 8.08,
+      "debut": 3.14,
+      "fin": 3.36,
       "proba": 0.997
     },
     {
-      "mot": "la",
-      "debut": 8.24,
-      "fin": 8.36,
-      "proba": 0.959
-    },
-    {
-      "mot": "vraie.",
-      "debut": 8.36,
-      "fin": 8.78,
-      "proba": 0.909
-    },
-    {
-      "mot": "7300",
-      "debut": 9.3,
-      "fin": 9.78,
-      "proba": 0.651
-    },
-    {
-      "mot": "tonnes",
-      "debut": 9.78,
-      "fin": 10.1,
-      "proba": 0.887
-    },
-    {
       "mot": "de",
-      "debut": 10.1,
-      "fin": 10.42,
-      "proba": 0.955
+      "debut": 3.36,
+      "fin": 3.44,
+      "proba": 1.0
     },
     {
-      "mot": "fer.",
-      "debut": 10.42,
-      "fin": 10.66,
-      "proba": 0.998
+      "mot": "Crillon,",
+      "debut": 3.44,
+      "fin": 3.82,
+      "proba": 0.67
     },
     {
-      "mot": "Un",
-      "debut": 11.06,
-      "fin": 11.3,
-      "proba": 0.983
+      "mot": "un",
+      "debut": 3.96,
+      "fin": 4.28,
+      "proba": 1.0
     },
     {
-      "mot": "ferrailleur,",
-      "debut": 11.3,
-      "fin": 11.9,
-      "proba": 0.9
+      "mot": "homme",
+      "debut": 4.28,
+      "fin": 4.56,
+      "proba": 1.0
     },
     {
-      "mot": "André",
-      "debut": 12.1,
-      "fin": 12.3,
-      "proba": 0.957
+      "mot": "en",
+      "debut": 4.56,
+      "fin": 4.68,
+      "proba": 1.0
     },
     {
-      "mot": "Poisson,",
-      "debut": 12.3,
-      "fin": 12.72,
-      "proba": 0.985
+      "mot": "chapeau",
+      "debut": 4.68,
+      "fin": 5.1,
+      "proba": 1.0
     },
     {
-      "mot": "signe",
-      "debut": 13.08,
-      "fin": 13.58,
-      "proba": 0.93
+      "mot": "haute",
+      "debut": 5.1,
+      "fin": 5.38,
+      "proba": 0.982
     },
     {
-      "mot": "et",
-      "debut": 13.58,
-      "fin": 13.8,
-      "proba": 0.818
-    },
-    {
-      "mot": "il",
-      "debut": 13.8,
-      "fin": 13.96,
-      "proba": 0.895
-    },
-    {
-      "mot": "paie.",
-      "debut": 13.96,
-      "fin": 14.22,
-      "proba": 0.885
-    },
-    {
-      "mot": "Un",
-      "debut": 14.44,
-      "fin": 14.64,
-      "proba": 0.976
-    },
-    {
-      "mot": "seul",
-      "debut": 14.64,
-      "fin": 14.8,
-      "proba": 0.998
-    },
-    {
-      "mot": "problème,",
-      "debut": 14.8,
-      "fin": 15.24,
-      "proba": 0.998
-    },
-    {
-      "mot": "la",
-      "debut": 15.5,
-      "fin": 15.72,
-      "proba": 0.985
-    },
-    {
-      "mot": "Tour",
-      "debut": 15.72,
-      "fin": 15.88,
-      "proba": 0.864
-    },
-    {
-      "mot": "n",
-      "debut": 15.88,
-      "fin": 16.08,
-      "proba": 0.996
-    },
-    {
-      "mot": "'était",
-      "debut": 16.08,
-      "fin": 16.24,
-      "proba": 0.996
-    },
-    {
-      "mot": "pas",
-      "debut": 16.24,
-      "fin": 16.42,
+      "mot": "forme",
+      "debut": 5.38,
+      "fin": 5.68,
       "proba": 0.999
     },
     {
-      "mot": "à",
-      "debut": 16.42,
-      "fin": 16.5,
-      "proba": 0.992
-    },
-    {
-      "mot": "vendre.",
-      "debut": 16.5,
-      "fin": 16.94,
-      "proba": 0.999
-    },
-    {
-      "mot": "Voici",
-      "debut": 17.38,
-      "fin": 17.78,
-      "proba": 0.986
-    },
-    {
-      "mot": "comment",
-      "debut": 17.78,
-      "fin": 18.0,
-      "proba": 0.995
-    },
-    {
-      "mot": "Victor",
-      "debut": 18.0,
-      "fin": 18.5,
-      "proba": 0.93
-    },
-    {
-      "mot": "Lustig",
-      "debut": 18.5,
-      "fin": 18.98,
-      "proba": 0.844
-    },
-    {
-      "mot": "a",
-      "debut": 18.98,
-      "fin": 19.1,
-      "proba": 0.972
-    },
-    {
-      "mot": "vendu",
-      "debut": 19.1,
-      "fin": 19.4,
-      "proba": 0.993
+      "mot": "vend",
+      "debut": 5.68,
+      "fin": 6.12,
+      "proba": 1.0
     },
     {
       "mot": "la",
-      "debut": 19.4,
-      "fin": 19.66,
-      "proba": 0.987
+      "debut": 6.12,
+      "fin": 6.3,
+      "proba": 1.0
     },
     {
-      "mot": "Tour",
-      "debut": 19.66,
-      "fin": 19.82,
-      "proba": 0.987
+      "mot": "tour",
+      "debut": 6.3,
+      "fin": 6.48,
+      "proba": 0.686
     },
     {
       "mot": "Eiffel.",
-      "debut": 19.82,
-      "fin": 20.14,
+      "debut": 6.48,
+      "fin": 6.96,
+      "proba": 1.0
+    },
+    {
+      "mot": "Pas",
+      "debut": 7.04,
+      "fin": 7.62,
       "proba": 0.999
+    },
+    {
+      "mot": "une",
+      "debut": 7.62,
+      "fin": 7.8,
+      "proba": 1.0
+    },
+    {
+      "mot": "maquette,",
+      "debut": 7.8,
+      "fin": 8.22,
+      "proba": 1.0
+    },
+    {
+      "mot": "la",
+      "debut": 8.36,
+      "fin": 8.76,
+      "proba": 1.0
+    },
+    {
+      "mot": "vraie.",
+      "debut": 8.76,
+      "fin": 9.18,
+      "proba": 1.0
+    },
+    {
+      "mot": "7",
+      "debut": 9.22,
+      "fin": 9.76,
+      "proba": 1.0
+    },
+    {
+      "mot": "300",
+      "debut": 9.76,
+      "fin": 10.22,
+      "proba": 0.067
+    },
+    {
+      "mot": "tonnes",
+      "debut": 10.22,
+      "fin": 10.88,
+      "proba": 0.999
+    },
+    {
+      "mot": "de",
+      "debut": 10.88,
+      "fin": 11.1,
+      "proba": 1.0
+    },
+    {
+      "mot": "fer.",
+      "debut": 11.1,
+      "fin": 11.28,
+      "proba": 1.0
+    },
+    {
+      "mot": "Un",
+      "debut": 11.56,
+      "fin": 12.14,
+      "proba": 1.0
+    },
+    {
+      "mot": "ferrailleur,",
+      "debut": 12.14,
+      "fin": 12.76,
+      "proba": 0.996
+    },
+    {
+      "mot": "André",
+      "debut": 12.8,
+      "fin": 13.18,
+      "proba": 0.999
+    },
+    {
+      "mot": "Poisson,",
+      "debut": 13.18,
+      "fin": 13.52,
+      "proba": 0.999
+    },
+    {
+      "mot": "signe",
+      "debut": 13.66,
+      "fin": 14.3,
+      "proba": 1.0
+    },
+    {
+      "mot": "et",
+      "debut": 14.3,
+      "fin": 14.56,
+      "proba": 0.983
+    },
+    {
+      "mot": "il",
+      "debut": 14.56,
+      "fin": 14.72,
+      "proba": 1.0
+    },
+    {
+      "mot": "paie.",
+      "debut": 14.72,
+      "fin": 15.02,
+      "proba": 0.996
+    },
+    {
+      "mot": "Un",
+      "debut": 15.37,
+      "fin": 15.66,
+      "proba": 1.0
+    },
+    {
+      "mot": "seul",
+      "debut": 15.66,
+      "fin": 15.84,
+      "proba": 1.0
+    },
+    {
+      "mot": "problème,",
+      "debut": 15.84,
+      "fin": 16.16,
+      "proba": 1.0
+    },
+    {
+      "mot": "la",
+      "debut": 16.46,
+      "fin": 16.82,
+      "proba": 1.0
+    },
+    {
+      "mot": "tour",
+      "debut": 16.82,
+      "fin": 17.06,
+      "proba": 1.0
+    },
+    {
+      "mot": "n",
+      "debut": 17.06,
+      "fin": 17.2,
+      "proba": 1.0
+    },
+    {
+      "mot": "'était",
+      "debut": 17.2,
+      "fin": 17.32,
+      "proba": 1.0
+    },
+    {
+      "mot": "pas",
+      "debut": 17.32,
+      "fin": 17.5,
+      "proba": 1.0
+    },
+    {
+      "mot": "à",
+      "debut": 17.5,
+      "fin": 17.66,
+      "proba": 1.0
+    },
+    {
+      "mot": "vendre.",
+      "debut": 17.66,
+      "fin": 18.04,
+      "proba": 1.0
+    },
+    {
+      "mot": "Voici",
+      "debut": 18.42,
+      "fin": 19.0,
+      "proba": 1.0
+    },
+    {
+      "mot": "comment",
+      "debut": 19.0,
+      "fin": 19.28,
+      "proba": 1.0
+    },
+    {
+      "mot": "Victor",
+      "debut": 19.28,
+      "fin": 19.64,
+      "proba": 0.995
+    },
+    {
+      "mot": "Lustig",
+      "debut": 19.64,
+      "fin": 20.12,
+      "proba": 0.901
+    },
+    {
+      "mot": "a",
+      "debut": 20.12,
+      "fin": 20.36,
+      "proba": 1.0
+    },
+    {
+      "mot": "vendu",
+      "debut": 20.36,
+      "fin": 20.84,
+      "proba": 1.0
+    },
+    {
+      "mot": "la",
+      "debut": 20.84,
+      "fin": 20.9,
+      "proba": 1.0
+    },
+    {
+      "mot": "tour",
+      "debut": 20.9,
+      "fin": 21.04,
+      "proba": 0.999
+    },
+    {
+      "mot": "Eiffel.",
+      "debut": 21.04,
+      "fin": 21.48,
+      "proba": 1.0
     }
   ],
   "verdict": "OK"

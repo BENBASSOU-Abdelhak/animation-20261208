@@ -1,14 +1,14 @@
 # L'homme qui a vendu la tour Eiffel · Échantillon de 20 secondes
 
 > Ouverture de l'épisode (l'accroche). Histoire vraie : en mai 1925, l'escroc Victor Lustig se fait passer pour un haut fonctionnaire du ministère des Postes et Télégraphes, réunit des ferrailleurs à l'hôtel de Crillon et « vend » la tour Eiffel à l'un d'eux, André Poisson.
-> Personnages, décors et texte originaux. Seule la grammaire visuelle (formes plates, contours épais, nuit éclairée, mouvements qui « claquent ») reprend le style étudié dans `analyse/`.
+> Personnages, décors et texte originaux. Seule la grammaire visuelle (formes plates, contours fins, nuit éclairée, mouvements qui « claquent ») reprend le style étudié dans `analyse/`.
 
 ## Voix off (narrateur)
 
 | # | Plan | Texte dit |
 |---|---|---|
 | 1 | Paris la nuit, la tour illuminée sous la pluie | Paris, mai 1925. |
-| 2 | Salon de l'hôtel de Crillon, Lustig face aux ferrailleurs | À l'hôtel de Crillon, un homme en haut-de-forme vend la tour Eiffel. |
+| 2 | Salon de l'hôtel de Crillon, Lustig face aux ferrailleurs | À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel. |
 | 3 | La tour sur une balance géante | Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. |
 | 4 | Vue de dessus : le contrat, la plume, les billets | Un ferrailleur, André Poisson, signe, et il paie. |
 | 5 | Carton noir, texte tapé | Un seul problème : la tour n'était pas à vendre. |

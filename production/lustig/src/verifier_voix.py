@@ -6,7 +6,7 @@
 - Écrit audio/verification_voix.json : le rapport, plus les mots horodatés,
   réutilisés pour caler les textes à l'écran sur la voix.
 
-Usage : python3 src/verifier_voix.py [taille_du_modele]   (par défaut : medium)
+Usage : python3 src/verifier_voix.py [taille_du_modele]   (par défaut : large-v3)
 """
 import difflib
 import json
@@ -48,12 +48,19 @@ def nombre_en_lettres(n):
     return tete + ("" if r == 0 else " " + nombre_en_lettres(r))
 
 
+HOMOPHONES = {k: v for k, v in json.loads((ICI / "prononciation.json").read_text(encoding="utf-8"))
+              .get("_homophones", {}).items() if not k.startswith("_")}
+
+
 def normaliser(texte):
     texte = texte.lower().replace("’", "'")
     texte = re.sub(r"(\d)[\s  ](?=\d{3}\b)", r"\1", texte)  # 7 300 -> 7300
     texte = re.sub(r"\d+", lambda m: " " + nombre_en_lettres(int(m.group())) + " ", texte)
     texte = re.sub(r"[-'’]", " ", texte)
     texte = re.sub(r"[^\w\s]", " ", texte)
+    texte = " " + " ".join(texte.split()) + " "
+    for entendu, script in HOMOPHONES.items():       # même son, autre graphie : on ramène à la forme du script
+        texte = texte.replace(f" {entendu} ", f" {script} ")
     return texte.split()
 
 
@@ -62,7 +69,7 @@ def sans_accents(s):
 
 
 def main():
-    taille = sys.argv[1] if len(sys.argv) > 1 else "medium"
+    taille = sys.argv[1] if len(sys.argv) > 1 else "large-v3"
     timing = json.loads((ICI / "audio" / "voix_off_timing.json").read_text(encoding="utf-8"))
     lexique = [k for k in json.loads((ICI / "prononciation.json").read_text(encoding="utf-8")) if not k.startswith("_")]
     reference = " ".join(r["texte"] for r in timing["repliques"])
@@ -105,6 +112,8 @@ def main():
         "langue_detectee": info.language,
         "texte_script": reference,
         "texte_entendu": hypothese,
+        "homophones_acceptes": [k for k in HOMOPHONES if f" {k} " in " " + re.sub(r"[^\w\s]", " ", hypothese.lower()) + " "
+                                and k != "à"],
         "taux_erreur_mots": round(tem, 4),
         "ecarts": ecarts,
         "noms_du_lexique": noms,

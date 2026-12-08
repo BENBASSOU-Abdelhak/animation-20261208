@@ -20,7 +20,7 @@ video = sys.argv[1] if len(sys.argv) > 1 else str(ICI.parent.parent / "out" / "s
 brut = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                       capture_output=True, check=True).stdout
 a16 = np.frombuffer(brut, np.float32)
-modele = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
+modele = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
 segs, _ = modele.transcribe(a16, language="fr", beam_size=5, condition_on_previous_text=False)
 hyp = " ".join(s.text.strip() for s in segs)
 ref = " ".join(r["texte"] for r in json.loads((ICI / "audio" / "voix_off_timing.json").read_text())["repliques"])

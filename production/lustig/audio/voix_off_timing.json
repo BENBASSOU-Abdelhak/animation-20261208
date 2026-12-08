@@ -1,95 +1,77 @@
 {
-  "duree": 20.168,
+  "duree": 21.636,
+  "synthese": "ElevenLabs eleven_v4 · voix « Yann - Warm & Deep Storyteller » (rlqCQzyNTVyUMPGBqC31)",
+  "texte_synthetise": "Paris, mai mille neuf cent vingt-cinq. À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel. Pas une maquette. La vraie. Sept mille trois cents tonnes de fer. Un ferrailleur, André Poisson, signe, et il paie. Un seul problème : la tour n'était pas à vendre. Voici comment Victor Loustig a vendu la tour Eiffel.",
+  "prise_retenue": "prise_1.mp3",
+  "reprises_retenues": {
+    "v2": "v2_reprise_2.mp3"
+  },
+  "prises": [
+    {
+      "prise": "prise_1.mp3",
+      "erreurs": 5,
+      "entendu": "Paris, mai 1925. A l 'hôtel de Crillon, un homme en haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n 'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel."
+    },
+    {
+      "prise": "prise_2.mp3",
+      "erreurs": 5,
+      "entendu": "Paris, mai 1925. A l 'hôtel de Crillon, un homme en haute forme vend la tour Eiffel. Pas une maquette, la vraie. 7 300 tonnes de fer. Un ferrailleur, André Poisson, signe et il paie. Un seul problème, la tour n 'était pas à vendre. Voici comment Victor Lustig a vendu la tour Eiffel."
+    },
+    {
+      "prise": "v2_reprise_1.mp3",
+      "replique": "v2",
+      "erreurs": 4,
+      "entendu": "A l'hôtel de Crion, un homme en chapeau haute forme vend la tour Eiffel."
+    },
+    {
+      "prise": "v2_reprise_2.mp3",
+      "replique": "v2",
+      "erreurs": 3,
+      "entendu": "À l'hôtel de Crion, un homme en chapeau haute forme vend la tour Eiffel."
+    }
+  ],
   "repliques": [
     {
       "id": "v1",
       "texte": "Paris, mai 1925.",
-      "debut": 0.3,
-      "fin": 2.817,
-      "phonemes": "paʁˈi, mˈɛ mil nœf sɑ̃ vɛ̃t sˈɛ̃k.",
-      "lexique": [
-        "1925"
-      ],
-      "prise_retenue": 1,
-      "entendu_seul": "Paris, mai 1925.",
-      "entendu_dans_le_fichier": "Paris.  Mai  1925."
+      "debut": 0.38,
+      "fin": 2.439
     },
     {
       "id": "v2",
-      "texte": "À l'hôtel de Crillon, un homme en haut-de-forme vend la tour Eiffel.",
-      "debut": 3.167,
-      "fin": 6.834,
-      "phonemes": "a lotˈɛl də- kʁˈi jˈɔ̃, œ̃n ˈɔm ˈɑ̃ ˈo dœ fˈɔʁm vˈɑ̃ la- tˈuʁ ɛfˈɛl.",
-      "lexique": [
-        "Crillon",
-        "haut-de-forme",
-        "Eiffel"
-      ],
-      "prise_retenue": 6,
-      "entendu_seul": "à l'hôtel de Crillon, un homme en haut de forme vend la Tour Eiffel.",
-      "entendu_dans_le_fichier": "À  l 'hôtel  de  Crillon,  un  homme  en  haut  de  forme  vend  la  Tour  Eiffel."
+      "texte": "À l'hôtel de Crillon, un homme en chapeau haut-de-forme vend la tour Eiffel.",
+      "debut": 3.019,
+      "fin": 7.026
     },
     {
       "id": "v3",
       "texte": "Pas une maquette. La vraie.",
-      "debut": 7.134,
-      "fin": 8.536,
-      "phonemes": "paz yn makˈɛt. la- vʁˈɛ.",
-      "lexique": [],
-      "prise_retenue": 2,
-      "entendu_seul": "pas une maquette, la vraie.",
-      "entendu_dans_le_fichier": "Pas  une  maquette,  la  vraie."
+      "debut": 7.606,
+      "fin": 9.158
     },
     {
       "id": "v3b",
       "texte": "Sept mille trois cents tonnes de fer.",
-      "debut": 8.656,
-      "fin": 10.712,
-      "phonemes": "sˈɛt mˈil tʁwˈa sˈɑ̃ tˈɔn də- fˈɛʁ.",
-      "lexique": [],
-      "prise_retenue": 3,
-      "entendu_seul": "7300 tonnes de fer.",
-      "entendu_dans_le_fichier": "7300  tonnes  de  fer."
+      "debut": 9.588,
+      "fin": 11.444
     },
     {
       "id": "v4",
       "texte": "Un ferrailleur, André Poisson, signe, et il paie.",
-      "debut": 11.012,
-      "fin": 14.043,
-      "phonemes": "œ̃ fɛʁajˈœʁ, ɑ̃dʁˈe pwasˈɔ̃, sˈiɲ, e il pˈɛ.",
-      "lexique": [
-        "André",
-        "Poisson"
-      ],
-      "prise_retenue": 1,
-      "entendu_seul": "un ferrailleur André Poisson signe et il paie.",
-      "entendu_dans_le_fichier": "Un  ferrailleur,  André  Poisson,  signe  et  il  paie."
+      "debut": 12.074,
+      "fin": 15.023
     },
     {
       "id": "v5",
       "texte": "Un seul problème : la tour n'était pas à vendre.",
-      "debut": 14.343,
-      "fin": 16.828,
-      "phonemes": "œ̃ sˈœl pʁɔblˈɛm: la- tˈuʁ netˈɛ paz a vˈɑ̃dʁ.",
-      "lexique": [],
-      "prise_retenue": 9,
-      "entendu_seul": "Un seul problème, la tour n'était pas à vendre.",
-      "entendu_dans_le_fichier": "Un  seul  problème,  la  Tour  n 'était  pas  à  vendre."
+      "debut": 15.653,
+      "fin": 18.079
     },
     {
       "id": "v6",
       "texte": "Voici comment Victor Lustig a vendu la tour Eiffel.",
-      "debut": 17.228,
-      "fin": 20.168,
-      "phonemes": "vwasˌi kɔmˈɑ̃ viktˈɔʁ lˈustiɡ a vɑ̃dˈy la- tˈuʁ ɛfˈɛl.",
-      "lexique": [
-        "Victor",
-        "Lustig",
-        "Eiffel"
-      ],
-      "prise_retenue": 1,
-      "entendu_seul": "Voici comment Victor Lustig a vendu la Tour Eiffel.",
-      "entendu_dans_le_fichier": "Voici  comment  Victor  Lustig  a  vendu  la  Tour  Eiffel."
+      "debut": 18.759,
+      "fin": 21.536
     }
   ]
 }
